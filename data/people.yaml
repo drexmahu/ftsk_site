@@ -566,6 +566,12 @@ people:
   name: Simon Karola
 - id: szasz-noemi
   name: Szász Noémi
+  nickname: Nonó
+  image: /images/members/szasz-noemi/szasz-noemi_thumb.webp
+  modal_image: /images/members/szasz-noemi/szasz-noemi_full.webp
+  show_profile_contacts: false
+  aliases: []
+  needs_review: false
 - id: berta-adrian
   name: Berta Adrián
 - id: doma-zdenka
@@ -634,6 +640,46 @@ people:
   aliases:
   - Imre
   - Kovács
+  needs_review: false
+- id: juhasz-peter
+  name: Juhász Péter
+  image: /images/members/juhasz-peter/juhasz-peter_thumb.webp
+  modal_image: /images/members/juhasz-peter/juhasz-peter_full.webp
+  show_profile_contacts: false
+  aliases: []
+  needs_review: false
+- id: kosziba-tibor
+  name: Kosziba Tibor
+  image: /images/members/kosziba-tibor/kosziba-tibor_thumb.webp
+  modal_image: /images/members/kosziba-tibor/kosziba-tibor_full.webp
+  show_profile_contacts: false
+  aliases: []
+  needs_review: false
+- id: latyak-kitti
+  name: Latyák Kitti
+  image: /images/members/latyak-kitti/latyak-kitti_thumb.webp
+  modal_image: /images/members/latyak-kitti/latyak-kitti_full.webp
+  show_profile_contacts: false
+  aliases: []
+  needs_review: false
+- id: sandor-zsolt
+  name: Sándor Zsolt
+  image: /images/members/sandor-zsolt/sandor-zsolt_thumb.webp
+  modal_image: /images/members/sandor-zsolt/sandor-zsolt_full.webp
+  show_profile_contacts: false
+  aliases: []
+  needs_review: false
+- id: soros-monika
+  name: Sörös Mónika
+  show_profile_contacts: false
+  aliases: []
+  needs_review: false
+- id: vertes-gabor
+  name: Vértes Gábor
+  image: /images/members/vertes-gabor/vertes-gabor_thumb.webp
+  modal_image: /images/members/vertes-gabor/vertes-gabor_full.webp
+  show_profile_contacts: false
+  aliases: []
   needs_review: false
 groups:
 - label: Vezetőség

@@ -22,7 +22,7 @@ author_id: gyovai-tamas
 ---
 Ahogy már sok éve, idén is 2 hétre kiutazott a magyar barlangász társadalom apraja-nagyja a Lovćen-hegységbe, hogy jól kikutathassa a barlangok titkait és a legjobb strandhelyeket a tengerparton. Az indulás előtti héten már tűkön ültünk, amikor minden híradás horvát és montenegrói erdőtüzekről írt, de az indulás előtt már megnyugtató cikkek jelezték, hogy az országban sikerült minden lángot megfékezni. Viszont, ahogy a Njeguši-polje peremére értünk, már a kocsiból is láttuk, hogy a csaknem a tüzektől teljesen ép környéken csak egyetlen fekete folt látszik, és az pedig éppen a táborunknak a helye.
 
-![Hamus lábak találkozása](/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-001-image-01-2.webp "")
+![Hamus lábak találkozása](/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-001-image-01-2.webp "Hamus lábak találkozása")
 
 Szerencsére a kaszálás a réten megmentett minket attól, hogy koromfekete legyen minden, de még így is pár napig nyalogattuk a sebeinket, újraépítettük leégett illemhelyeinket.
 
@@ -33,9 +33,9 @@ Szerencsére a kaszálás a réten megmentett minket attól, hogy koromfekete le
 {{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-002-image-02-2.webp" alt="Termelési értekezlet a táborban" caption="Termelési értekezlet (Berentés Ágnes)" >}}
 {{< /gallery >}}
 
-![A Jeges-barlang bejárati aknasora](/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-003-image-01-2.webp "Ambrus Gergő fotója")
+![A Jeges-barlang bejárati aknasora](/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-003-image-01-2.webp "Jeges-aknasor (Ambrus Gergő fotója)")
 
-![Serpák és bivakosok az alvóhelyen](/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-004-image-01-2.webp "Kalotai Zsófi fotója")
+![Serpák és bivakosok az alvóhelyen](/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-004-image-01-2.webp "Serpák és bivakosok az alvóhelyen (Kalotai Zsófi fotója)")
 
 Már együtt folytattuk az utunkat a Hal-álom 1 órás kuszodájában, és végül átvergődtünk begjeinkkel a szifonon is, hogy elérjük alvóhelyünket. Másnap a vifon levesből merített erővel elkezdtük a munkát, Boti és Bandi befúrtak 27 új nittet, amiből csupán 9 darab volt a feltárás része, mivel a többi az eddig feltárt részek helyes biztosítására ment. A pálya tényleg minden tekintetben jó lett, így Joe az alábbi szöveggel rukkolt elő: „Mondok egy viccet: Két OSZ-es elment expedíciósan szerelni…”.
 
@@ -58,7 +58,7 @@ Előtte a bivaktól elvégeztük a felméréseket eddig a pontig és megnéztük
 
 Boti aznapi megállapítása után, miszerint „Nincs mit hugyozni, mert nem ittunk elég vizet”, kikötöttük, hogy a bivakban is él a szabály, hogy „Vizet csak és kizárólag Ivanova Koritáról lehet hozni”, így inkább koplaltunk tovább ☺ Csütörtökön elhagytuk a tet helyét, de előtte még Joe lőtt egy csodálatos selfie-t a csapatról és CaveKids mackóról:
 {{< gallery >}}
-{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-007-image-01-2.webp" alt="Joe selfie-je a csapatról és a CaveKids mackóról" >}}
+{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-007-image-01-2.webp" alt="Joe selfie-je a csapatról és a CaveKids mackóról" caption="Joe selfie-je a csapatról és a CaveKids mackóról" >}}
 {{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-008-image-01-2.webp" alt="Dűne-tó" caption="Dűne-tó (Szabó Gergő, Gyovai Tamás, Németh András)" >}}
 {{< /gallery >}}
 
@@ -88,7 +88,7 @@ Utána a hűs patak vizébe feljebb újságoltuk el a többieknek a fejlemények
 ![A Cijevna-folyó kiszáradt medre](/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-011-image-01-2.webp "A Cijevna-folyó kiszáradt medre (Kalotai Zsófi)")
 
 A pihenés után következett a második hét, a táborban sok ember kicserélődött, a Kétlyukú-Jeges-rendszerben pedig újra megindult a bivakos kutatás, immár a második csapat által – önkényesen elneveztettünk Csipet-csapatnak, innentől már csak a főcímzene hangja zengett minden aknában. Ahogy a képen látható Zudi, Vince, Povi, Bandi és én mentünk le erre a csodálatos túrára. 
-![Zudi, Vince, Povi, Bandi és Gyovai Tamás a bivakos kutatáson](/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-011-image-02.webp)
+![Zudi, Vince, Povi, Bandi és Gyovai Tamás a bivakos kutatáson](/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-011-image-02.webp "Zudi, Vince, Povi, Bandi és Gyovai Tamás a bivakos kutatáson")
 Hétfő reggel indultunk és már aznap munkába álltunk: Povi, Vince és Bandi alant szerelték tovább a meandert addig, míg az kisebb kanyarokat és letöréseket követve bele nem torkollott a Hubertusz-akna tágas aknaszájába, ahonnan a meander folytatását majomhíddal érték el. Eközben Zudival a 80-as aknát fúrogattuk a Ryobival, ami kivételesen működött, majd mivel korán végeztünk átmentünk megnézni a Verona felett frissen kimászott cseppkőlefolyást, és a mögötte levő omladékos teremből nyíló kis ablakocskát.
 
 Megpróbáltam tágítani kicsit a lyukat, persze a Ryobi meghalt, aznap már nem volt kedve többet dolgozni, és még Zudi azt is észrevette, hogy tágítás helyett, inkább szűkítettem a nyílást egy kő oldalra gurításával.
@@ -148,19 +148,19 @@ Gyovai Tamás, 2017.08.30.
 {{< /gallery >}}
 
 {{< gallery >}}
-{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-019-image-01-2.webp" alt="Erdőtűz a hegyoldalban" >}}
-{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-019-image-02-2.webp" alt="Turisták a tűz közelében" caption="Tűz és a katasztrófa turisták (Kun Imre, Kagyó)" >}}
+{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-019-image-01-2.webp" alt="Erdőtűz a hegyoldalban" caption="Tűz és a katasztrófa turisták (Kun Imre)" >}}
+{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-019-image-02-2.webp" alt="Turisták a tűz közelében" caption="Tűz és a katasztrófa turisták (Kagyó)" >}}
 {{< /gallery >}}
 
 Pár kép még az idei túráról olyan helyekről, ahol én most nem jártam, de fontos alkotóeleme volt az expedíciónak, a képek alatt egy kis összefoglalóval: 
 {{< gallery >}}
 {{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-020-image-01-2.webp" alt="Leomló kő csobban a Duboki-do vizében" caption="Duboki-do, a kép magáért beszél, bár csak túrára lett beszerelve, de ritkán fotóz az ember hulló és egyben éppen csobbanó követ. Valószínűleg a fenti útépítés egyik robbantása okán indult meg (Berentés Ágnes)" >}}
-{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-021-image-01-2.webp" alt="A Peć hatalmas aknája" >}}
+{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-021-image-01-2.webp" alt="A Peć hatalmas aknája" caption="A Peć hatalmas aknája (Berentés Ágnes)" >}}
 {{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-021-image-02-2.webp" alt="Rövid oldalág a Peć mellett" caption="A Peć. Hatalmas aknája mellett idén még találva lett egy rövid, de csodálatos oldalág is, ebben gyönyörködhetünk az alsó képen. (Berentés Ágnes)" >}}
-{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-022-image-01-2.webp" alt="A Bence-lik kutatócsapata" >}}
+{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-022-image-01-2.webp" alt="A Bence-lik kutatócsapata" caption="A Bence-lika nagy aknája (Berentés Ágnes)" >}}
 {{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-022-image-02-2.webp" alt="A Slim Team tagjai a Bence-likban" caption="A képen is látható híres Slim Team két új taggal pontot tett a Bence-lika végére. (Berentés Ágnes)" >}}
-{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-023-image-01-2.webp" alt="A Bogos-barlang bivakos csapata" >}}
-{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-023-image-02-2.webp" alt="A Njegos-barlang idei bivakos csapata" caption="A Bogos-barlang sok bivakos csapata közül az egyik (fent) és a Njegos-barlang egyetlen idei bivakos csapata. A Bogosban sok kérdőjel végére pont került, de még egy maradt, míg a Njegosban a kutatást egy kürtőben folytatták, ahonnan további járatot és kérdőjelet találtak (Berentés Ágnes, Kagyó)" >}}
+{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-023-image-01-2.webp" alt="A Bogos-barlang bivakos csapata" caption="A Bogos-barlang sok bivakos csapata közül az egyik. A Bogosban sok kérdőjel végére pont került, de még egy maradt (Berentés Ágnes)" >}}
+{{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-023-image-02-2.webp" alt="A Njegos-barlang idei bivakos csapata" caption="A Njegos-barlang egyetlen idei bivakos csapata. A Njegosban a kutatást egy kürtőben folytatták, ahonnan további járatot és kérdőjelet találtak (Kagyó)" >}}
 {{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-024-image-01-2.webp" alt="A Jeges felső részeinek térképezése" caption="Juju vezetésével a Kétlyukú-Jeges-barlangrendszer Jeges tagja felső részei is precíz és jó térképre fognak szert tenni,teljes újramérés és rajzolással – eddig több, mint 1000 méter felmérve már (Kagyó)" >}}
 {{< photo src="/images/turak/legacy-montenegroi-expedicio-2017/pdf-page-024-image-02-2.webp" alt="A Hideg-lelős szűk meandere" caption="A Hideg-lelős szűk meanderének spontán tágulása után több új aknát is talált a Tóth Attila által vezetett csapat (Spáda Ágnes Ilka)" >}}
 {{< /gallery >}}
