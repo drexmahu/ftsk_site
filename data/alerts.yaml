@@ -1,0 +1,19 @@
+# Titles and icons of the Markdown cave notes ("> [!NOTE]", "> [!TIP]", ...),
+# used by layouts/_default/_markup/render-blockquote.html. A note can still get
+# its own title in the text ("> [!TIP] Jó tudni"). Icons are Phosphor icon names
+# (static/vendor/phosphor-icons).
+note:
+  title: Jegyzet
+  icon: note-pencil
+tip:
+  title: Jó tudni
+  icon: flashlight
+important:
+  title: Ne feledd
+  icon: push-pin
+warning:
+  title: Figyelj!
+  icon: eye
+caution:
+  title: Vigyázz!
+  icon: warning

@@ -1,0 +1,31 @@
+{{/*
+  Wording of a course in its two states ("open for applications" and
+  "applications closed"). `.` = the course page. Every value comes from the
+  course's own front matter (applications_closed_*) first, then from the
+  site-wide defaults in data/tanfolyam.yaml (`closed:` / `open:`), so nothing is
+  tied to one course. The last literal fallbacks only keep the key labels from
+  being empty if the data file is missing.
+
+  Returns: closed (bool: the course is current AND applications_closed), and for
+  that state badge, summary, details_button, contact_title, contact_text; plus
+  label, message, button and nav_tag for the closed notice.
+*/}}
+{{- $data := hugo.Data.tanfolyam | default dict -}}
+{{- $c := $data.closed | default dict -}}
+{{- $o := $data.open | default dict -}}
+{{- $p := .Params -}}
+{{- $closed := and ($p.current | default false) ($p.applications_closed | default false) -}}
+{{- return dict
+  "closed" $closed
+  "current_heading" ($o.badge | default "Aktuális tanfolyam")
+  "label" (or $p.applications_closed_label $c.label "Jelentkezés lezárult")
+  "message" (or $p.applications_closed_message $c.message "")
+  "split_sentences" (cond (isset $c "split_sentences") $c.split_sentences true)
+  "button" (or $p.applications_closed_button $c.button "Kérdésem van")
+  "nav_tag" ($c.nav_tag | default "betelt")
+  "badge" (cond $closed (or $p.applications_closed_badge $c.badge "Betelt") ($o.badge | default "Aktuális tanfolyam"))
+  "summary" (cond $closed (or $p.applications_closed_summary $c.summary "") ($o.summary | default ""))
+  "details_button" (cond $closed ($c.details_button | default "Részletek") ($o.details_button | default "Részletek és jelentkezés"))
+  "contact_title" (cond $closed (or $p.applications_closed_contact_title $c.contact_title "Kérdésed van?") ($o.contact_title | default "Jelentkezem!"))
+  "contact_text" (cond $closed (or $p.applications_closed_contact_text $c.contact_text "") ($o.contact_text | default ""))
+-}}

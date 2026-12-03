@@ -1,29 +1,30 @@
 {{/*
-  "Jelentkezés lezárult" notice for the current course (the open trial
-  tours are full, not the course itself). Shown by
-  layouts/tanfolyamok/single.html when `current: true` and
-  `applications_closed: true`. `.` = the course page.
-  Optional front matter: `applications_closed_message` (Markdown) replaces the
-  default text. Bats and glow are pure CSS (.ftsk-course-full in _ftsk.scss).
+  "Applications closed" notice for the current course. Shown by
+  layouts/tanfolyamok/single.html; renders nothing unless the course is
+  `current: true` AND `applications_closed: true`. `.` = the course page. All
+  texts come from partials/course-texts.html (course front matter, then
+  data/tanfolyam.yaml). The bat and edge are pure CSS (.ftsk-course-full in _ftsk.scss).
 */}}
+{{ $page := . }}
+{{ $t := partial "course-texts.html" . }}
+{{ if $t.closed }}
 <aside class="ftsk-course-full" aria-labelledby="ftsk-course-full-title">
   <div class="ftsk-course-full-content">
-    <span class="ftsk-course-full-eyebrow" id="ftsk-course-full-title">Jelentkezés lezárult</span>
+    <span class="ftsk-course-full-eyebrow" id="ftsk-course-full-title">{{ $t.label }}</span>
     <div class="ftsk-course-full-text">
-      {{/* Every sentence becomes its own paragraph and each line typed into the
-           message starts a new one, so the editor decides where the text breaks
-           and every paragraph is balanced separately. */}}
-      {{ with .Params.applications_closed_message }}
+      {{/* Every line typed into the message becomes its own paragraph and, unless
+           data/tanfolyam.yaml sets closed.split_sentences: false, so does every
+           sentence - each paragraph is balanced separately by the CSS. Rendered
+           as a block so even a one-line message keeps its <p>. */}}
+      {{ with $t.message }}
       {{ $text := replaceRE `[ ]*\n+[ ]*` "\n\n" (strings.TrimSpace .) }}
-      {{ $text = replaceRE `([.!?])[ ]+([A-ZÁÉÍÓÖŐÚÜŰ])` "$1\n\n$2" $text }}
-      {{ $text | markdownify }}
-      {{ else }}
-      <p>Köszönjük a nagy érdeklődést!</p>
-      <p>A próbatúráink összes helye elkelt, ezért új jelentkezést már nem tudunk fogadni.</p>
+      {{ if $t.split_sentences }}{{ $text = replaceRE `([.!?])[ ]+(\p{Lu})` "$1\n\n$2" $text }}{{ end }}
+      {{ $page.RenderString (dict "display" "block") $text }}
       {{ end }}
     </div>
-    {{ if .Params.contacts }}
-    <a class="btn btn-primary" href="#kapcsolat">Kérdésem van</a>
+    {{ if $page.Params.contacts }}
+    <a class="btn btn-primary" href="#kapcsolat">{{ $t.button }}</a>
     {{ end }}
   </div>
 </aside>
+{{ end }}

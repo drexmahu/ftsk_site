@@ -352,6 +352,9 @@ class SourceTests(ContentFixture):
             "participants": ["First Name", "Guest"], "categories": ["Túra"],
             "article_image_width": 75, "draft": True, "current": False,
             "applications_closed": True, "applications_closed_message": "A **próbatúrák** betelt.",
+            "applications_closed_label": "Zárva", "applications_closed_badge": "Betelt",
+            "applications_closed_summary": "Rövid.", "applications_closed_button": "Kérdés",
+            "applications_closed_contact_title": "Kérdésed van?", "applications_closed_contact_text": "Írj nekünk.",
             "slug": "unique-slug", "url": "/custom-trip/", "aliases": ["/old-trip/"],
             "publishDate": "2026-10-01", "expiryDate": "2030-01-01",
             "thumbImg": {"image_path": "/images/hero/one.webp", "custom": "keep"},
@@ -376,9 +379,30 @@ class SourceTests(ContentFixture):
 
     def test_applications_closed_fields_are_validated(self):
         for key, value in (("applications_closed", "true"), ("applications_closed", 1),
-                           ("applications_closed_message", ["Betelt"])):
+                           ("applications_closed_message", ["Betelt"]), ("applications_closed_badge", 5),
+                           ("applications_closed_contact_text", {"a": 1})):
             with self.subTest(key=key, value=value), self.assertRaises(ContentError):
                 self.service.validate(self.document["path"], SOURCE, {key: value})
+
+    def test_catalog_lists_alert_titles_from_site_data(self):
+        self.assertEqual(self.service.catalog()["alert_titles"], {})
+        (self.root / "data").mkdir(exist_ok=True)
+        (self.root / "data" / "alerts.yaml").write_text(
+            "note:\n  title: Jegyzet\n  icon: note-pencil\nTIP:\n  title: Jó tudni\nbad: just text\n", encoding="utf-8")
+        self.assertEqual(self.service.catalog()["alert_titles"], {"note": "Jegyzet", "tip": "Jó tudni"})
+
+    def test_applications_closed_warnings_only_for_courses(self):
+        def warnings(path, **changes):
+            return " ".join(self.service.validate(path, SOURCE, changes)["warnings"])
+        closed = {"applications_closed": True}
+        self.assertIn("no effect", warnings("tanfolyamok/tanfolyam-test.md", **closed))
+        text = warnings("tanfolyamok/tanfolyam-test.md", current=True, **closed)
+        self.assertNotIn("no effect", text)
+        self.assertIn("contact cards", text)
+        text = warnings("tanfolyamok/tanfolyam-test.md", current=True,
+                        contacts=[{"name": "A", "role": "B", "email": "a@example.test"}], **closed)
+        self.assertNotIn("contact cards", text)
+        self.assertNotIn("Applications closed", warnings(self.document["path"], **closed))
 
     def test_social_overrides_validation_and_removal_preserve_other_seo(self):
         for field in ("social_title", "social_description", "social_image"):

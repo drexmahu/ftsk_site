@@ -25,11 +25,12 @@
                            <p>{{ .ReadingTime }} <span>perc olvasás</span></p>
                         </li>
                         {{ if .Params.current }}
+                        {{ $t := partial "course-texts.html" . }}
                         <li class="list-inline-item">
-                           {{ if .Params.applications_closed }}
-                           <span class="ftsk-tanfolyam-badge ftsk-tanfolyam-badge--full">                           <i class="ph ph-lock-simple" aria-hidden="true"></i> Betelt</span>
+                           {{ if $t.closed }}
+                           <span class="ftsk-tanfolyam-badge ftsk-tanfolyam-badge--full"><i class="ph ph-lock-simple" aria-hidden="true"></i> {{ $t.badge }}</span>
                            {{ else }}
-                           <span class="ftsk-tanfolyam-badge"><i class="ph ph-star" aria-hidden="true"></i> Aktuális tanfolyam</span>
+                           <span class="ftsk-tanfolyam-badge"><i class="ph ph-star" aria-hidden="true"></i> {{ $t.badge }}</span>
                            {{ end }}
                         </li>
                         {{ end }}
@@ -39,9 +40,7 @@
                {{ partial "course-flyers.html" . }}
                </header>
 
-               {{ if and .Params.current .Params.applications_closed }}
                {{ partial "course-applications-closed.html" . }}
-               {{ end }}
 
                {{ with .Params.milestones }}
                <div class="ftsk-tanfolyam-milestones-wrap">
@@ -65,15 +64,11 @@
                {{ end }}
 
                {{ with .Params.contacts }}
+               {{ $t := partial "course-texts.html" $ }}
                <div class="ftsk-tanfolyam-jelentkezem" id="kapcsolat">
                   <div class="ftsk-tanfolyam-jelentkezem-header">
-                     {{ if and $.Params.current $.Params.applications_closed }}
-                     <h2><i class="ph ph-chat-circle-text" aria-hidden="true"></i> Kérdésed van?</h2>
-                     <p>A jelentkezés lezárult, de kérdéseiddel továbbra is keresd bátran a szervezőket telefonon vagy e-mailben.</p>
-                     {{ else }}
-                     <h2><i class="ph ph-hand-waving" aria-hidden="true"></i> Jelentkezem!</h2>
-                     <p>Vedd fel velünk a kapcsolatot közvetlenül telefonon vagy e-mailben.</p>
-                     {{ end }}
+                     <h2><i class="ph {{ if $t.closed }}ph-chat-circle-text{{ else }}ph-hand-waving{{ end }}" aria-hidden="true"></i> {{ $t.contact_title }}</h2>
+                     {{ with $t.contact_text }}<p>{{ . }}</p>{{ end }}
                   </div>
                   {{ partial "tanfolyam-contacts.html" . }}
                </div>

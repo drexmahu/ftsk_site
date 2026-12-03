@@ -1,16 +1,28 @@
+{{/*
+  Call-to-action block. `data_gated: tanfolyam` ties it to data/tanfolyam.yaml
+  (active flag). While the current course has applications_closed set, the card
+  switches to the block's full_* texts (full_eyebrow falls back to the closed
+  badge from partials/course-texts.html).
+*/}}
 {{ $show := true }}
 {{ $full := false }}
+{{ $badge := "" }}
 {{ with .data_gated }}
   {{ $entry := index hugo.Data . }}
   {{ $show = $entry.active }}
-  {{ $full = $entry.full | default false }}
+  {{ $course := partialCached "current-course.html" "current" }}
+  {{ if $course }}
+    {{ $t := partial "course-texts.html" $course }}
+    {{ $full = $t.closed }}
+    {{ $badge = $t.badge }}
+  {{ end }}
 {{ end }}
 {{ if $show }}
 <section class="cta-two ftsk-cta"{{ with .anchor_id }} id="{{ . }}"{{ end }}>
   <div class="container">
     <div class="ftsk-cta-card{{ if $full }} ftsk-cta-card--full{{ end }}">
       {{ if $full }}
-      <span class="ftsk-cta-eyebrow ftsk-cta-eyebrow--full"><i class="ph ph-lock-simple" aria-hidden="true"></i> {{ .full_eyebrow | default "Betelt" }}</span>
+      <span class="ftsk-cta-eyebrow ftsk-cta-eyebrow--full"><i class="ph ph-lock-simple" aria-hidden="true"></i> {{ .full_eyebrow | default $badge }}</span>
       <div class="section-header">
         <h2>{{ .full_title | default .title }}<span>{{ .full_title_suffix | default .title_suffix }}</span></h2>
         <p>{{ .full_description | default .description | markdownify }}</p>

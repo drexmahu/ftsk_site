@@ -17,6 +17,8 @@ class MarkdownAlertTests(unittest.TestCase):
         root = Path(directory.name)
         (root / "content").mkdir()
         (root / "layouts" / "_default" / "_markup").mkdir(parents=True)
+        (root / "data").mkdir()
+        shutil.copyfile(ROOT / "data" / "alerts.yaml", root / "data" / "alerts.yaml")
         (root / "hugo.toml").write_text(
             'baseURL="https://example.test/"\n'
             'disableKinds=["taxonomy","term","RSS","sitemap"]\n', encoding="utf-8")

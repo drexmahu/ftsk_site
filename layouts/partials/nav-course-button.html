@@ -1,0 +1,14 @@
+{{/*
+  The "join now" button of the menu (see data/tanfolyam.yaml). `.` = hugo.Data.tanfolyam.
+  While the current course has applications_closed set, the button stays a link
+  but gets a small tag (closed.nav_tag) and stops pulsing.
+*/}}
+{{- $course := partialCached "current-course.html" "current" -}}
+{{- $closed := false -}}
+{{- $tag := "" -}}
+{{- if $course -}}
+  {{- $t := partial "course-texts.html" $course -}}
+  {{- $closed = $t.closed -}}
+  {{- $tag = $t.nav_tag -}}
+{{- end -}}
+<a href="{{ partial `url.html` .url }}" class="btn btn-sm btn-links{{ if $closed }} btn-links--full{{ end }}">{{ .nav_text }}{{ if $closed }} <span class="ftsk-nav-full">{{ $tag }}</span>{{ end }}</a>
