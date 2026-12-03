@@ -202,6 +202,11 @@
           ret.canvas[0].lineColor = "#888888";
         }
         if (element.classList.contains("ftsk-signature")) ret.alignment = "right";
+        if (element.classList.contains("ftsk-alert")) ret.margin = [12, 8, 0, 14];
+        if (element.classList.contains("ftsk-alert-title")) {
+          ret.bold = true;
+          ret.margin = [0, 0, 0, 4];
+        }
         if (element.classList.contains("ftsk-article-figure") || element.classList.contains("ftsk-gallery-item")) {
           ret.unbreakable = true;
           ret.margin = [0, 8, 0, 14];

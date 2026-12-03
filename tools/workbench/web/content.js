@@ -318,14 +318,13 @@
       ["slug", "Slug override (optional)", "text"], ["url", "Public URL override (optional)", "text"],
       ["aliases", "Old public URLs — one per line", "list"]
     ],
-    "course-fields": [["current", "Current course — hides previous-course related cards", "boolean"]],
+    "course-fields": [
+      ["current", "Current course — hides previous-course related cards", "boolean"],
+      ["applications_closed", "Applications closed — the trial tours are full (shows a “Jelentkezés lezárult” notice and a Betelt badge)", "boolean"],
+      ["applications_closed_message", "Announcement text when applications are closed (Markdown, optional — blank uses the default)", "textarea"]
+    ],
     "report-fields": [
-      ["archive", "Archive / legacy report (Archív)", "boolean"],
-      ["article_paragraph_spacing", "Paragraph spacing — gap below paragraphs (rem)", "number", "1.5"],
-      ["article_text_align", "Paragraph alignment (szövegigazítás)", "select", [
-        ["", "Default — left (balra)"], ["left", "Left (balra)"], ["right", "Right (jobbra)"],
-        ["center", "Centered (középre)"], ["justify", "Justified (sorkizárt)"]
-      ]]
+      ["archive", "Archive / legacy report (Archív)", "boolean"]
     ]
   };
 
@@ -344,7 +343,6 @@
       wrapper.replaceChildren(input, node("span", title));
     } else {
       if (type === "number") { input.type = "number"; input.min = "10"; input.max = "100"; }
-      if (path === "article_paragraph_spacing") { input.min = "0"; input.max = "4"; input.step = "0.25"; }
       if (path === "featuredImg.width") input.step = "any";
       if (type === "select") for (const [value, label] of placeholder) {
         const option = node("option", label); option.value = value; input.append(option);
@@ -845,17 +843,31 @@
       "a suitable landscape hero photo, selected by Hugo at build time"}.`;
   }
 
+  // Paragraph alignment and spacing apply to the whole trip report (frontmatter), so they live
+  // in the Story toolbar next to the other layout tools and are only offered on trip pages.
   function updateReportPreview() {
     if (!studio.page) return;
     const meta = currentMeta();
+    const tools = $("#report-layout-tools");
+    const report = activePath().startsWith("turak/");
+    tools.hidden = !report;
+    if (!report) return;
+    const align = ["left", "right", "center", "justify"].includes(meta.article_text_align) ? meta.article_text_align : "";
+    tools.querySelectorAll("[data-align]").forEach(button =>
+      button.setAttribute("aria-pressed", String(button.dataset.align === (align || "left"))));
+    const gap = Number.isFinite(meta.article_paragraph_spacing) && meta.article_paragraph_spacing >= 0 && meta.article_paragraph_spacing <= 4 ?
+      meta.article_paragraph_spacing : null;
+    const input = $("#paragraph-spacing");
+    if (document.activeElement !== input) input.value = gap ?? "";
+    tools.querySelectorAll("[data-spacing]").forEach(button =>
+      button.setAttribute("aria-pressed", String(Number(button.dataset.spacing) === (gap ?? 1.5))));
     const preview = $("#report-type-preview");
-    const gap = meta.article_paragraph_spacing ?? 1.5;
-    preview.style.textAlign = ["left", "right", "center", "justify"].includes(meta.article_text_align) ? meta.article_text_align : "left";
+    preview.style.textAlign = align || "left";
     for (const paragraph of preview.querySelectorAll("p")) {
       paragraph.style.margin = "0";
       paragraph.style.lineHeight = "1.9";
     }
-    preview.querySelector("p").style.marginBottom = `${Number.isFinite(gap) && gap >= 0 && gap <= 4 ? gap : 1.5}rem`;
+    preview.querySelector("p").style.marginBottom = `${gap ?? 1.5}rem`;
   }
 
   async function refreshCatalog() {
@@ -1485,7 +1497,10 @@
     persistPhotoWorkspace();
   }
 
-  function rememberCursor() { studio.selection = [$("#post-body").selectionStart, $("#post-body").selectionEnd]; }
+  function rememberCursor() {
+    studio.selection = [$("#post-body").selectionStart, $("#post-body").selectionEnd];
+    refreshToolbar();
+  }
   function insertText(text) {
     const area = $("#post-body");
     const [start, end] = studio.selection;
@@ -1998,7 +2013,8 @@
 
   function syntaxHelp() {
     const examples = [
-      ["Headings, emphasis, lists & links", "## Section title\n\n**Bold** and *italic*.\n\n- First item\n- Second item\n\n[Another report](/turak/report/)\n\n> A quotation."],
+      ["Headings, emphasis, lists & links", "## Section title\n\n**Bold**, *italic* and ~~struck-through~~ text.\n\n- First item\n- Second item\n\n[Another report](/turak/report/)\n\n> A quotation."],
+      ["Cave notes · coloured call-outs: NOTE, TIP, IMPORTANT, WARNING, CAUTION", "> [!TIP]\n> A helpful hint with **Markdown**.\n\n> [!WARNING] Custom title\n> The rope section is wet and slippery.\n\n> [!NOTE]-\n> A collapsed note that readers can open."],
       ["Ordered list & horizontal rule", "1. First step\n2. Second step\n\n---\n\nNext section."],
       ["Markdown table", "| Day | Location |\n| --- | --- |\n| 1 | Cave entrance |\n| 2 | Survey area |"],
       ["Highlighted quote · author and source optional", '{{< quote author="Quoted person" source="Book, letter or year" >}}\nThe quoted **Markdown** text.\n{{< /quote >}}'],
@@ -2100,7 +2116,7 @@
     studio.page.source = $("#post-source").value.replaceAll("\n", studio.page.newline || "\n");
     markDirty();
   });
-  $("#post-path").addEventListener("input", () => { updateOwnedMediaFolders(); updateCourseNavigation(); markDirty(); });
+  $("#post-path").addEventListener("input", () => { updateOwnedMediaFolders(); updateCourseNavigation(); updateReportPreview(); markDirty(); });
   document.querySelectorAll("[data-editor-tab]").forEach(button => button.addEventListener("click", () => run(() => showTab(button.dataset.editorTab))));
   document.querySelectorAll("[data-editor-tool]").forEach(button => button.addEventListener("click", () => run(() => showTab(button.dataset.editorTool))));
   $("#editor-return-content").addEventListener("click", () => run(async () => showTab(studio.contentTab)));
@@ -2311,14 +2327,150 @@
     if (!await allowDiscard()) return;
     loadPage(await api(`${rootAPI}page?${new URLSearchParams({ path: studio.original })}`), true);
   }));
-  document.querySelectorAll("[data-markdown]").forEach(button => button.addEventListener("click", () => {
-    const area = $("#post-body"); const text = area.value.slice(...studio.selection) || "text";
-    const snippets = { heading: `\n## ${text}\n`, bold: `**${text}**`, italic: `*${text}*`,
-      link: `[${text}](/turak/)`, list: `\n- ${text}\n- Next item\n`,
-      quote: `\n\n{{< quote >}}\n${area.value.slice(...studio.selection) || "Quoted text"}\n{{< /quote >}}\n\n`,
-      day: "\n## N. nap - YYYY-MM-DD (weekday)\n\n" };
-    insertText(snippets[button.dataset.markdown]);
+  const markdownTools = window.workbenchMarkdown;
+  const toolbar = $("#markdown-toolbar");
+  const alertMenu = toolbar.querySelector('[data-tb-menu="alerts"]');
+  const alertButton = alertMenu.querySelector(".tb-menu-button");
+  const alertList = alertMenu.querySelector(".tb-menu-list");
+
+  function refreshToolbar() {
+    if (!studio.page || toolbar.closest("[hidden]")) return;
+    const flags = markdownTools.state($("#post-body").value, ...studio.selection);
+    const pressed = { bold: flags.bold, italic: flags.italic, strike: flags.strike, code: flags.code,
+      list: flags.list, ordered: flags.ordered, blockquote: flags.quote && !flags.alert };
+    for (const [name, on] of Object.entries(pressed)) {
+      toolbar.querySelector(`[data-markdown="${name}"]`).setAttribute("aria-pressed", String(on));
+    }
+    $("#markdown-style").value = [2, 3, 4].includes(flags.heading) ? String(flags.heading) : "0";
+    alertButton.setAttribute("aria-pressed", String(Boolean(flags.alert)));
+    alertList.querySelectorAll("[data-alert]").forEach(item => item.setAttribute("aria-checked", String(item.dataset.alert === flags.alert)));
+  }
+
+  function applyMarkdown(action) {
+    const area = $("#post-body");
+    const length = area.value.length;
+    const [start, end] = studio.selection.map(position => Math.min(position, length));
+    const edit = markdownTools.run(action, area.value, start, end);
+    if (!edit) return;
+    area.setRangeText(edit.text, edit.from, edit.to, "end");
+    area.setSelectionRange(...edit.select);
+    studio.selection = [area.selectionStart, area.selectionEnd];
+    area.focus();
+    markDirty();
+    refreshToolbar();
+  }
+
+  function closeMenu(menu, returnFocus) {
+    const button = menu.querySelector(".tb-menu-button");
+    menu.querySelector(".tb-menu-list, .tb-popover").hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    if (returnFocus) button.focus();
+  }
+
+  // Alert and paragraph-spacing menus share open/close, Escape and outside-click behaviour.
+  toolbar.querySelectorAll("[data-tb-menu]").forEach(menu => {
+    const button = menu.querySelector(".tb-menu-button");
+    const panel = menu.querySelector(".tb-menu-list, .tb-popover");
+    button.addEventListener("click", event => {
+      if (!panel.hidden) { closeMenu(menu, false); return; }
+      toolbar.querySelectorAll("[data-tb-menu]").forEach(other => { if (other !== menu) closeMenu(other, false); });
+      refreshToolbar();
+      panel.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      // Keyboard users land inside the panel; mouse users keep their text selection focused.
+      if (event.detail === 0) (panel.querySelector('[aria-checked="true"], [aria-pressed="true"], input') || panel.querySelector("button")).focus();
+    });
+    menu.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !panel.hidden) { event.preventDefault(); closeMenu(menu, true); return; }
+      if (!["ArrowDown", "ArrowUp"].includes(event.key) || panel.hidden || !panel.matches(".tb-menu-list")) return;
+      event.preventDefault();
+      const items = [...panel.querySelectorAll("button")];
+      const next = items.indexOf(document.activeElement) + (event.key === "ArrowDown" ? 1 : -1);
+      items[(next + items.length) % items.length].focus();
+    });
+  });
+  document.addEventListener("pointerdown", event => {
+    toolbar.querySelectorAll("[data-tb-menu]").forEach(menu => { if (!menu.contains(event.target)) closeMenu(menu, false); });
+  });
+  alertList.querySelectorAll("[data-alert]").forEach(item => item.addEventListener("click", () => {
+    applyMarkdown(`alert:${item.dataset.alert}`);
+    closeMenu(alertMenu, false);
   }));
+
+  // Whole-report layout (frontmatter): clicking the active alignment again restores the default.
+  $("#report-layout-tools").querySelectorAll("[data-align]").forEach(button => button.addEventListener("click", () => {
+    const meta = currentMeta();
+    const active = ["left", "right", "center", "justify"].includes(meta.article_text_align) && meta.article_text_align === button.dataset.align;
+    change("article_text_align", active ? null : button.dataset.align);
+  }));
+  const spacingInput = $("#paragraph-spacing");
+  const setSpacing = value => { change("article_paragraph_spacing", value); updateReportPreview(); };
+  $("#report-layout-tools").querySelectorAll("[data-spacing]").forEach(button => button.addEventListener("click", () => {
+    spacingInput.value = button.dataset.spacing;
+    setSpacing(Number(button.dataset.spacing));
+  }));
+  $("#paragraph-spacing-reset").addEventListener("click", () => { spacingInput.value = ""; setSpacing(null); });
+  spacingInput.addEventListener("input", () => {
+    const value = Number(spacingInput.value);
+    const valid = spacingInput.value === "" || (Number.isFinite(value) && value >= 0 && value <= 4);
+    spacingInput.setAttribute("aria-invalid", String(!valid));
+    if (valid) setSpacing(spacingInput.value === "" ? null : value);
+  });
+  spacingInput.addEventListener("change", () => { spacingInput.removeAttribute("aria-invalid"); updateReportPreview(); });
+
+  // Toolbar clicks must not steal focus, or the editor would lose its caret and selection.
+  toolbar.querySelectorAll("button").forEach(button => button.addEventListener("mousedown", event => event.preventDefault()));
+  toolbar.querySelectorAll("[data-markdown]").forEach(button => button.addEventListener("click", () => applyMarkdown(button.dataset.markdown)));
+  toolbar.querySelectorAll("[data-history]").forEach(button => button.addEventListener("click", () => {
+    const editor = window.workbenchEditors?.get($("#post-body"));
+    if (editor) { editor.focus(); editor.trigger("toolbar", button.dataset.history, null); }
+    else { $("#post-body").focus(); document.execCommand(button.dataset.history); }
+  }));
+  $("#markdown-style").addEventListener("change", event => {
+    const level = Number(event.target.value) || markdownTools.state($("#post-body").value, ...studio.selection).heading;
+    if (level) applyMarkdown(`heading:${level}`);
+    refreshToolbar();
+  });
+
+  // Roving focus: one Tab stop for the whole toolbar, arrow keys move between tools.
+  const toolbarSelector = ".tb-group > .tb-button, .tb-menu > .tb-button, .tb-select";
+  const toolbarItems = () => [...toolbar.querySelectorAll(toolbarSelector)].filter(item => !item.disabled && item.offsetParent);
+  toolbar.addEventListener("focusin", event => {
+    if (!event.target.matches(".tb-button, .tb-select") || event.target.closest(".tb-menu-list")) return;
+    toolbar.querySelectorAll(".tb-button, .tb-select").forEach(item => { item.tabIndex = item === event.target ? 0 : -1; });
+  });
+  toolbar.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key) || !event.target.matches(".tb-button") ||
+        event.target.closest(".tb-menu-list")) return;
+    const items = toolbarItems();
+    const current = items.indexOf(event.target);
+    const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 :
+      (current + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
+    event.preventDefault();
+    items[next].focus();
+  });
+  toolbar.querySelectorAll(toolbarSelector).forEach((item, index) => { item.tabIndex = index ? -1 : 0; });
+
+  const shortcuts = [
+    [event => event.key.toLowerCase() === "b" && !event.shiftKey, "bold"],
+    [event => event.key.toLowerCase() === "i" && !event.shiftKey, "italic"],
+    [event => event.key.toLowerCase() === "x" && event.shiftKey, "strike"],
+    [event => event.key.toLowerCase() === "e" && !event.shiftKey, "code"],
+    [event => event.key.toLowerCase() === "k" && !event.shiftKey, "link"],
+    [event => event.code === "Digit8" && event.shiftKey, "list"],
+    [event => event.code === "Digit7" && event.shiftKey, "ordered"],
+    [event => event.code === "Period" && event.shiftKey, "blockquote"]
+  ];
+  // Captured before Monaco sees the key, so Ctrl+B/I/K reach the Markdown rules instead of editor defaults.
+  $('[data-editor-panel="write"]').addEventListener("keydown", event => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || studio.busy) return;
+    if (event.target !== $("#post-body") && !event.target.closest?.(".monaco-source")) return;
+    const match = shortcuts.find(([test]) => test(event));
+    if (!match) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) applyMarkdown(match[1]);
+  }, true);
   document.querySelectorAll("[data-content-guide]").forEach(button => button.addEventListener("click", () => run(async () => {
     const guide = await api(`${rootAPI}help?${new URLSearchParams({ document: button.dataset.contentGuide })}`);
     $("#content-guide").textContent = guide.source; $("#content-guide").hidden = false;

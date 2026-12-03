@@ -17,17 +17,23 @@
 </section>
 
 {{ with $current }}
+{{ $full := .Params.applications_closed }}
 <section class="ftsk-turak-featured">
    <div class="container">
       <div class="section-header text-start">
          <h2><i class="ph ph-star" aria-hidden="true"></i> Aktuális tanfolyam</h2>
+         {{ if $full }}
+         <p>A próbatúrákra betelt a létszám, a jelentkezés lezárult.</p>
+         {{ else }}
          <p>Most induló, jelentkezésre nyitott alapfokú tanfolyamunk.</p>
+         {{ end }}
       </div>
       <div class="row">
          <div class="col-lg-8 mx-auto">
-            <article class="ftsk-turak-featured-card">
+            <article class="ftsk-turak-featured-card{{ if $full }} ftsk-turak-featured-card--full{{ end }}">
                <a href="{{ .RelPermalink }}" class="ftsk-turak-featured-thumb">
                   {{ if .Params.thumbImg.image_path }}<img src="{{ partial `url.html` .Params.thumbImg.image_path }}" alt="{{ .Title }}" loading="lazy" />{{ end }}
+                  {{ if $full }}<span class="ftsk-turak-featured-status"><i class="ph ph-lock-simple" aria-hidden="true"></i> Betelt</span>{{ end }}
                </a>
                <div class="ftsk-turak-featured-content">
                   <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
@@ -36,7 +42,7 @@
                      <span><i class="ph ph-calendar" aria-hidden="true"></i>{{ .Date | time.Format ":date_long" }}</span>
                   </div>
                   <a href="{{ .RelPermalink }}" class="btn btn-secondary ftsk-turak-featured-cta">
-                     Részletek és jelentkezés <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                     {{ if $full }}Részletek{{ else }}Részletek és jelentkezés{{ end }} <i class="ph ph-arrow-right" aria-hidden="true"></i>
                   </a>
                </div>
             </article>

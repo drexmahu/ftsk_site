@@ -32,7 +32,7 @@
                         {{ with hugo.Data.tanfolyam }}
                             {{ if .active }}
                                 <li class="nav-item d-xl-none">
-                                    <a href="{{ partial `url.html` .url }}" class="btn btn-sm btn-links">{{ .nav_text }}</a>
+                                    <a href="{{ partial `url.html` .url }}" class="btn btn-sm btn-links{{ if .full }} btn-links--full{{ end }}">{{ .nav_text }}{{ if .full }} <span class="ftsk-nav-full">betelt</span>{{ end }}</a>
                                 </li>
                             {{ end }}
                         {{ end }}
@@ -146,7 +146,7 @@
                         {{ if .active }}
                             <div class="d-none d-xl-block">
                                 <div class="nav-item">
-                                    <a href="{{ partial `url.html` .url }}" class="btn btn-sm btn-links">{{ .nav_text }}</a>
+                                    <a href="{{ partial `url.html` .url }}" class="btn btn-sm btn-links{{ if .full }} btn-links--full{{ end }}">{{ .nav_text }}{{ if .full }} <span class="ftsk-nav-full">betelt</span>{{ end }}</a>
                                 </div>
                             </div>
                         {{ end }}

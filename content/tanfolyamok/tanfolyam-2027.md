@@ -2,6 +2,12 @@
 date: 2026-10-02T00:00:00Z
 title: Alapfokú tanfolyam (2027)
 current: true
+# The open trial tours (próbatúrák) are full: shows the "Jelentkezés lezárult"
+# notice and a "Betelt" badge, and turns "Jelentkezem!"
+# into "Kérdésed van?". Remove it (or set it to false) to reopen applications.
+# The optional message below replaces the default notice text (Markdown).
+applications_closed: true
+applications_closed_message: Mindenkinek köszönjük szépen a nagy érdeklődést! A **próbatúráink összes helye betelt**, ezért új jelentkezést már nem tudunk fogadni.
 thumbImg:
   image_path: /images/tanfolyamok/tanfolyam-2027/2026-ftsk_poszter_03_thumb.webp
 featuredImg:
@@ -136,6 +142,6 @@ A túrák körülbelül 3 óra hosszúak lesznek.
 - **2026. december 3.** - Mátyás-hegyi-barlang, este 7-től.
 - **2026. december 8.** - Mátyás-hegyi-barlang, este 7-től.
 - **2026. december 10.** - Mátyás-hegyi-barlang, este 7-től.
-- **2027. január 17.** - Mátyás-hegyi-barlang, este 7-től.
+- **2027. január 7.** - Mátyás-hegyi-barlang, este 7-től.
 - **2027. január 12.** - Mátyás-hegyi-barlang, este 7-től.
 

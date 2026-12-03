@@ -1,0 +1,29 @@
+{{/*
+  "Jelentkezés lezárult" notice for the current course (the open trial
+  tours are full, not the course itself). Shown by
+  layouts/tanfolyamok/single.html when `current: true` and
+  `applications_closed: true`. `.` = the course page.
+  Optional front matter: `applications_closed_message` (Markdown) replaces the
+  default text. Bats and glow are pure CSS (.ftsk-course-full in _ftsk.scss).
+*/}}
+<aside class="ftsk-course-full" aria-labelledby="ftsk-course-full-title">
+  <div class="ftsk-course-full-content">
+    <span class="ftsk-course-full-eyebrow" id="ftsk-course-full-title">Jelentkezés lezárult</span>
+    <div class="ftsk-course-full-text">
+      {{/* Every sentence becomes its own paragraph and each line typed into the
+           message starts a new one, so the editor decides where the text breaks
+           and every paragraph is balanced separately. */}}
+      {{ with .Params.applications_closed_message }}
+      {{ $text := replaceRE `[ ]*\n+[ ]*` "\n\n" (strings.TrimSpace .) }}
+      {{ $text = replaceRE `([.!?])[ ]+([A-ZÁÉÍÓÖŐÚÜŰ])` "$1\n\n$2" $text }}
+      {{ $text | markdownify }}
+      {{ else }}
+      <p>Köszönjük a nagy érdeklődést!</p>
+      <p>A próbatúráink összes helye elkelt, ezért új jelentkezést már nem tudunk fogadni.</p>
+      {{ end }}
+    </div>
+    {{ if .Params.contacts }}
+    <a class="btn btn-primary" href="#kapcsolat">Kérdésem van</a>
+    {{ end }}
+  </div>
+</aside>

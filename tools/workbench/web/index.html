@@ -17,6 +17,7 @@
   <script src="/workbench/notifications.js" defer></script>
   <script src="/workbench/uploads.js" defer></script>
   <script src="/workbench/content-library.js" defer></script>
+  <script src="/workbench/markdown-toolbar.js" defer></script>
   <script src="/workbench/app.js" defer></script>
   <link rel="stylesheet" href="/workbench/image-editor.css">
   <script src="/workbench/image-editor.js" defer></script>
@@ -33,6 +34,43 @@
   <link rel="stylesheet" href="/workbench/members.css">
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+      <symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></symbol>
+      <symbol id="i-italic" viewBox="0 0 24 24"><path d="M19 4h-9M14 20H5M15 4 9 20"/></symbol>
+      <symbol id="i-strike" viewBox="0 0 24 24"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><path d="M4 12h16"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+      <symbol id="i-ordered" viewBox="0 0 24 24"><path d="M11 6h10M11 12h10M11 18h10"/><path d="M4 6h1v4M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24"><path d="M7 7h4v4c0 3-1.5 5-4 6"/><path d="M14 7h4v4c0 3-1.5 5-4 6"/></symbol>
+      <symbol id="i-quote-author" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h3M13 9h3M8 13h6"/></symbol>
+      <symbol id="i-hr" viewBox="0 0 24 24"><path d="M3 12h4M10 12h4M17 12h4"/></symbol>
+      <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+      <symbol id="i-codeblock" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m10 9-3 3 3 3M14 9l3 3-3 3"/></symbol>
+      <symbol id="i-day" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+      <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
+      <symbol id="i-media" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M5.5 8h3M5.5 12h3M5.5 16h3"/></symbol>
+      <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-faq" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-tip" viewBox="0 0 24 24"><path d="M6 2h12v5l-2 3v12H8V10L6 7z"/><path d="M12 14v3"/></symbol>
+      <symbol id="i-important" viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z"/></symbol>
+      <symbol id="i-warning" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-caution" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-align-left" viewBox="0 0 24 24"><path d="M3 6h18M3 10h12M3 14h18M3 18h12"/></symbol>
+      <symbol id="i-align-center" viewBox="0 0 24 24"><path d="M3 6h18M7 10h10M3 14h18M7 18h10"/></symbol>
+      <symbol id="i-align-right" viewBox="0 0 24 24"><path d="M3 6h18M9 10h12M3 14h18M9 18h12"/></symbol>
+      <symbol id="i-align-justify" viewBox="0 0 24 24"><path d="M3 6h18M3 10h18M3 14h18M3 18h18"/></symbol>
+      <symbol id="i-spacing" viewBox="0 0 24 24"><path d="M3 5h11M3 12h8M3 19h11"/><path d="M19 4v16M17 6l2-2 2 2M17 18l2 2 2-2"/></symbol>
+    </defs>
+  </svg>
   <section id="workbench-startup" class="workbench-startup" aria-labelledby="startup-title" aria-busy="true">
     <div class="startup-card">
       <span class="startup-spinner" aria-hidden="true"></span>
@@ -612,23 +650,96 @@
               <div class="panel" data-editor-panel="write" role="tabpanel">
                 <div class="section-heading"><h2>Markdown story</h2><span id="word-count" class="hint"></span></div>
                 <p id="body-warning" class="hint">The page title, author and participant cards come from frontmatter. Do not repeat them in the story.</p>
-                <div class="markdown-toolbar" aria-label="Insert Markdown"><button class="secondary" data-markdown="heading">Heading</button><button class="secondary" data-markdown="bold">Bold</button><button class="secondary" data-markdown="italic">Italic</button><button class="secondary" data-markdown="link">Link</button><button class="secondary" data-markdown="list">List</button><button class="secondary" data-markdown="quote">Quote</button><button class="secondary" data-markdown="day">Day section</button><button class="secondary" data-insert-layout="image">+ Image</button><button class="secondary" data-insert-layout="gallery">+ Gallery</button><button class="secondary" data-insert-layout="media">+ Text &amp; photo</button><button class="secondary" data-insert-layout="pdf">+ PDF</button><button class="secondary" data-add-faq>+ FAQ</button><button class="secondary" data-open-syntax aria-haspopup="dialog" aria-controls="syntax-help-dialog">Syntax &amp; examples…</button></div>
+                <div id="markdown-toolbar" class="markdown-toolbar" role="toolbar" aria-label="Text formatting and inserts" aria-controls="post-body">
+                  <div class="tb-group" role="group" aria-label="History">
+                    <button type="button" class="tb-button" data-history="undo" data-tip="Undo (Ctrl+Z)" aria-label="Undo"><svg class="tb-icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+                    <button type="button" class="tb-button" data-history="redo" data-tip="Redo (Ctrl+Y)" aria-label="Redo"><svg class="tb-icon" aria-hidden="true"><use href="#i-redo"/></svg></button>
+                  </div>
+                  <div class="tb-group" role="group" aria-label="Paragraph style">
+                    <span class="tb-select-wrap" data-tip="Paragraph style">
+                      <select id="markdown-style" class="tb-select" data-markdown-style aria-label="Paragraph style">
+                        <option value="0">Paragraph</option><option value="2">Section heading</option><option value="3">Subheading</option><option value="4">Small heading</option>
+                      </select>
+                      <svg class="tb-caret" aria-hidden="true"><use href="#i-chevron"/></svg>
+                    </span>
+                  </div>
+                  <div class="tb-group" role="group" aria-label="Text style">
+                    <button type="button" class="tb-button" data-markdown="bold" data-tip="Bold (Ctrl+B)" aria-label="Bold" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-bold"/></svg></button>
+                    <button type="button" class="tb-button" data-markdown="italic" data-tip="Italic (Ctrl+I)" aria-label="Italic" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-italic"/></svg></button>
+                    <button type="button" class="tb-button" data-markdown="strike" data-tip="Strikethrough (Ctrl+Shift+X)" aria-label="Strikethrough" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-strike"/></svg></button>
+                    <button type="button" class="tb-button" data-markdown="code" data-tip="Inline code (Ctrl+E)" aria-label="Inline code" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-code"/></svg></button>
+                  </div>
+                  <div class="tb-group" role="group" aria-label="Lists and quotes">
+                    <button type="button" class="tb-button" data-markdown="list" data-tip="Bulleted list (Ctrl+Shift+8)" aria-label="Bulleted list" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+                    <button type="button" class="tb-button" data-markdown="ordered" data-tip="Numbered list (Ctrl+Shift+7)" aria-label="Numbered list" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-ordered"/></svg></button>
+                    <button type="button" class="tb-button" data-markdown="blockquote" data-tip="Quote (Ctrl+Shift+.)" aria-label="Quote" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-quote"/></svg></button>
+                    <div class="tb-menu" data-tb-menu="alerts">
+                      <button type="button" class="tb-button tb-menu-button" data-tip="Cave note · coloured call-out" aria-label="Insert a cave note" aria-haspopup="menu" aria-expanded="false" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-alert"/></svg><svg class="tb-caret" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                      <div class="tb-menu-list" role="menu" aria-label="Cave notes" hidden>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="note" style="--tone:#3cc4c9"><svg class="tb-icon" aria-hidden="true"><use href="#i-note"/></svg><span>Note<small>Jegyzet</small></span></button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="tip" style="--tone:#9bc77f"><svg class="tb-icon" aria-hidden="true"><use href="#i-tip"/></svg><span>Tip<small>Jó tudni</small></span></button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="important" style="--tone:#d4b886"><svg class="tb-icon" aria-hidden="true"><use href="#i-important"/></svg><span>Important<small>Ne feledd</small></span></button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="warning" style="--tone:#ebb260"><svg class="tb-icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Warning<small>Figyelj!</small></span></button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="caution" style="--tone:#e0866b"><svg class="tb-icon" aria-hidden="true"><use href="#i-caution"/></svg><span>Caution<small>Vigyázz!</small></span></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tb-group" id="report-layout-tools" role="group" aria-label="Paragraph layout for the whole report" hidden>
+                    <button type="button" class="tb-button" data-align="left" data-tip="Align left (whole report)" aria-label="Align left" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-align-left"/></svg></button>
+                    <button type="button" class="tb-button" data-align="center" data-tip="Center (whole report)" aria-label="Center" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-align-center"/></svg></button>
+                    <button type="button" class="tb-button" data-align="right" data-tip="Align right (whole report)" aria-label="Align right" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-align-right"/></svg></button>
+                    <button type="button" class="tb-button" data-align="justify" data-tip="Justify (whole report)" aria-label="Justify" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-align-justify"/></svg></button>
+                    <div class="tb-menu" data-tb-menu="spacing">
+                      <button type="button" class="tb-button tb-menu-button" data-tip="Paragraph spacing (whole report)" aria-label="Paragraph spacing" aria-haspopup="dialog" aria-expanded="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-spacing"/></svg><svg class="tb-caret" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                      <div class="tb-popover" role="dialog" aria-label="Paragraph spacing" hidden>
+                        <strong>Paragraph spacing</strong>
+                        <p class="hint">The gap below every paragraph of this report, on the website and in the downloaded PDF. 1 rem is normally 16 px.</p>
+                        <div class="tb-presets" role="group" aria-label="Spacing presets">
+                          <button type="button" class="secondary" data-spacing="0.75">Tight</button>
+                          <button type="button" class="secondary" data-spacing="1.5">Normal</button>
+                          <button type="button" class="secondary" data-spacing="2.25">Relaxed</button>
+                          <button type="button" class="secondary" data-spacing="3">Airy</button>
+                        </div>
+                        <label class="tb-spacing-field">Custom gap (0–4 rem)<input id="paragraph-spacing" type="number" min="0" max="4" step="0.25" placeholder="1.5" inputmode="decimal"></label>
+                        <div id="report-type-preview" class="tb-preview" aria-label="Paragraph appearance preview"><p>Első bekezdés. A barlang bejáratánál találkoztunk, és együtt indultunk el a túrára.</p><p>Második bekezdés. A bekezdések közötti tér és a szöveg igazítása itt azonnal kipróbálható.</p></div>
+                        <button type="button" class="secondary" id="paragraph-spacing-reset">Restore default (1.5 rem)</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tb-group" role="group" aria-label="Insert">
+                    <button type="button" class="tb-button" data-markdown="link" data-tip="Link (Ctrl+K)" aria-label="Link"><svg class="tb-icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+                    <button type="button" class="tb-button" data-markdown="table" data-tip="Table" aria-label="Table"><svg class="tb-icon" aria-hidden="true"><use href="#i-table"/></svg></button>
+                    <button type="button" class="tb-button" data-markdown="codeblock" data-tip="Code block" aria-label="Code block"><svg class="tb-icon" aria-hidden="true"><use href="#i-codeblock"/></svg></button>
+                    <button type="button" class="tb-button" data-markdown="hr" data-tip="Divider line" aria-label="Divider line"><svg class="tb-icon" aria-hidden="true"><use href="#i-hr"/></svg></button>
+                    <button type="button" class="tb-button" data-markdown="quote" data-tip="Highlighted quote with author" aria-label="Highlighted quote with author"><svg class="tb-icon" aria-hidden="true"><use href="#i-quote-author"/></svg></button>
+                    <button type="button" class="tb-button" data-markdown="day" data-tip="Day section" aria-label="Day section"><svg class="tb-icon" aria-hidden="true"><use href="#i-day"/></svg></button>
+                  </div>
+                  <div class="tb-group" role="group" aria-label="Photos and files">
+                    <button type="button" class="tb-button" data-insert-layout="image" data-tip="Insert image" aria-label="Insert image"><svg class="tb-icon" aria-hidden="true"><use href="#i-image"/></svg></button>
+                    <button type="button" class="tb-button" data-insert-layout="gallery" data-tip="Insert gallery" aria-label="Insert gallery"><svg class="tb-icon" aria-hidden="true"><use href="#i-gallery"/></svg></button>
+                    <button type="button" class="tb-button" data-insert-layout="media" data-tip="Text beside a photo" aria-label="Text beside a photo"><svg class="tb-icon" aria-hidden="true"><use href="#i-media"/></svg></button>
+                    <button type="button" class="tb-button" data-insert-layout="pdf" data-tip="Insert PDF" aria-label="Insert PDF"><svg class="tb-icon" aria-hidden="true"><use href="#i-pdf"/></svg></button>
+                    <button type="button" class="tb-button" data-add-faq data-tip="Add FAQ question" aria-label="Add FAQ question"><svg class="tb-icon" aria-hidden="true"><use href="#i-faq"/></svg></button>
+                  </div>
+                  <div class="tb-group tb-end" role="group" aria-label="Help">
+                    <button type="button" class="tb-button" data-open-syntax aria-haspopup="dialog" aria-controls="syntax-help-dialog" data-tip="Syntax &amp; examples" aria-label="Syntax and examples"><svg class="tb-icon" aria-hidden="true"><use href="#i-help"/></svg></button>
+                  </div>
+                </div>
                 <label class="sr-only" for="post-body">Markdown body</label><textarea id="post-body" class="source-editor" rows="24" spellcheck="true" data-monaco-language="markdown"></textarea>
                 <p class="hint">Ctrl+S saves · Ctrl+Shift+P renders an unsaved preview. Markdown and Hugo shortcodes are preserved as source, not converted to HTML.</p>
               </div>
               <div class="panel" data-editor-panel="metadata" role="tabpanel" hidden>
                 <h2>Page details</h2><div id="metadata-fields" class="form-grid"></div>
                 <div id="report-formatting">
-                  <h3>Report appearance &amp; archive</h3>
+                  <h3>Report archive</h3>
                   <div id="report-fields" class="form-grid"></div>
-                  <p class="hint">Paragraph spacing is the gap below paragraphs: 1 rem is normally 16 px. Blank restores 1.5 rem. Alignment and spacing apply to the website and downloaded PDF. Archive/legacy reports have an Archív badge, are excluded from “Legújabb”, and keep their original PDF rather than generating a new one.</p>
-                  <div id="report-type-preview" class="notice" aria-label="Paragraph appearance preview"><p>Első bekezdés. A barlang bejáratánál találkoztunk, és együtt indultunk el a túrára.</p><p>Második bekezdés. A bekezdések közötti tér és a szöveg igazítása itt azonnal kipróbálható.</p></div>
+                  <p class="hint">Archive/legacy reports have an Archív badge, are excluded from “Legújabb”, and keep their original PDF rather than generating a new one. Paragraph alignment and spacing now live in the Story toolbar.</p>
                 </div>
                 <h3>Categories</h3><div id="people-fields" class="form-grid"></div>
                 <h3>Card &amp; banner photos</h3><p class="hint">Featured image width scales only this page's centred banner, keeping its proportions. 10–100% of the article area; blank restores full width. Body photos, list thumbnails and social images are unaffected. The banner photo is also the default social-card photograph; choose another image in SEO &amp; sharing to override it.</p><div id="page-image-fields" class="form-grid"></div>
               </div>
               <div class="panel" data-editor-panel="course" role="tabpanel" hidden>
-                <p id="course-note" class="notice">Course state affects this article only. Homepage/menu announcements are separately configured in data/tanfolyam.yaml.</p>
+                <p id="course-note" class="notice">Course state affects this article only. Use “Applications closed” below when the trial tours are full. The homepage banner and menu button are separately configured in data/tanfolyam.yaml (<code>full: true</code>).</p>
                 <div id="course-fields"></div><div id="repeaters"></div>
               </div>
               <div class="panel" data-editor-panel="contacts" role="tabpanel" hidden>
@@ -749,7 +860,7 @@
         <p id="delete-media-error" class="notice error" role="alert" hidden></p>
         <button type="button" id="delete-media-apply" class="danger">Delete this file permanently</button>
       </dialog>
-      <dialog id="syntax-help-dialog" aria-labelledby="syntax-help-title"><div class="section-heading"><h2 id="syntax-help-title">Markdown &amp; site syntax</h2><button class="secondary" data-close-dialog>Close</button></div><p class="hint">Copy an example, then adapt its text, paths and alt descriptions. The writing toolbar formats selected text; image layouts are inserted at the remembered Markdown cursor. Ctrl+S saves, Ctrl+Shift+P renders, and Escape closes this window.</p><label>Find syntax<input id="syntax-search" type="search" placeholder="Gallery, FAQ, table, image…"></label><p id="syntax-result-count" class="hint" role="status"></p><div class="actions syntax-builders"><button class="secondary" data-insert-layout="image">Build image…</button><button class="secondary" data-insert-layout="gallery">Build gallery…</button><button class="secondary" data-insert-layout="media">Build text &amp; photo…</button><button class="secondary" data-insert-layout="pdf">Upload / insert PDF…</button><button class="secondary" data-add-faq>Add FAQ…</button></div><p class="hint">Image builders include the library, conversion and your chosen output folder. FAQ cards belong to YAML frontmatter, not an inline shortcode.</p><div id="syntax-dialog-examples"></div></dialog>
+      <dialog id="syntax-help-dialog" aria-labelledby="syntax-help-title"><div class="section-heading"><h2 id="syntax-help-title">Markdown &amp; site syntax</h2><button class="secondary" data-close-dialog>Close</button></div><p class="hint">Copy an example, then adapt its text, paths and alt descriptions. The writing toolbar formats selected text (Ctrl+B bold, Ctrl+I italic, Ctrl+Shift+X strikethrough, Ctrl+K link); image layouts are inserted at the remembered Markdown cursor. Ctrl+S saves, Ctrl+Shift+P renders, and Escape closes this window.</p><label>Find syntax<input id="syntax-search" type="search" placeholder="Gallery, FAQ, table, image…"></label><p id="syntax-result-count" class="hint" role="status"></p><div class="actions syntax-builders"><button class="secondary" data-insert-layout="image">Build image…</button><button class="secondary" data-insert-layout="gallery">Build gallery…</button><button class="secondary" data-insert-layout="media">Build text &amp; photo…</button><button class="secondary" data-insert-layout="pdf">Upload / insert PDF…</button><button class="secondary" data-add-faq>Add FAQ…</button></div><p class="hint">Image builders include the library, conversion and your chosen output folder. FAQ cards belong to YAML frontmatter, not an inline shortcode.</p><div id="syntax-dialog-examples"></div></dialog>
       <dialog id="new-page-dialog" aria-labelledby="new-page-heading"><form id="new-page-form"><div class="section-heading"><h2 id="new-page-heading">Start a new draft</h2><button type="button" class="secondary" data-close-dialog>Cancel</button></div><label>Page title<input id="new-page-title" required placeholder="Give your story a name"></label><label>What are you creating?<select id="new-page-template"></select></label><p id="template-description" class="hint"></p><details><summary>Advanced placement · filename &amp; folder</summary><label>Filename<input id="new-page-slug" required pattern="[\p{L}\p{N}_\-]+" placeholder="my-new-story"></label><label>Content folder<input id="new-page-folder"></label><label class="check-label"><input id="new-page-bundle" type="checkbox"> Use a page bundle (folder/index.md)</label><p class="hint">PDF archive filenames start with legacy-. Placement controls the URL and owned upload folders.</p></details><p class="notice">This opens a draft, not a published page. No page file is created until you save. Replace template placeholders before publishing.</p><p id="new-page-error" class="notice error" role="alert" hidden></p><button type="submit">Start writing</button></form></dialog>
       <dialog id="content-draft-dialog" data-save-target="content-draft-save" aria-labelledby="content-draft-heading"><h2 id="content-draft-heading">Keep your current work?</h2><p><strong id="content-draft-title"></strong> has unsaved changes. Save them before opening another page, discard them, or keep editing.</p><p id="content-draft-error" class="notice error" role="alert" hidden></p><div class="actions"><button id="content-draft-save" type="button">Save &amp; continue</button><button id="content-draft-cancel" type="button" class="secondary">Keep editing</button><button id="content-draft-discard" type="button" class="danger secondary">Discard &amp; continue</button></div></dialog>
       <dialog id="delete-page-dialog"><div class="section-heading"><h2>Delete page &amp; chosen assets</h2><button class="secondary" data-close-dialog>Cancel</button></div><p class="notice error">This permanently removes selected files from the checkout. Git can recover tracked versions only—not untracked files or unsaved edits. Nothing is deleted by default except the confirmed Markdown page.</p><p id="delete-page-path"></p><div id="delete-assets" class="deletion-assets"></div><p id="delete-incoming" class="hint"></p><label>Type the full Markdown path to confirm<input id="delete-confirm"></label><button id="confirm-delete-page" class="danger">Delete selected files</button></dialog>
