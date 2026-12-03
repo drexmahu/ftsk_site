@@ -25,6 +25,7 @@ FIELDS = {
     "title", "type", "person", "document_label", "subtitle", "document_author", "date", "publishDate", "expiryDate", "draft", "author", "participants",
     "author_id", "participant_ids",
     "categories", "article_image_width", "thumbImg", "featuredImg", "seo", "current",
+    "applications_closed", "applications_closed_message",
     "milestones", "contacts", "flyer_images", "faq", "slug", "url", "aliases",
     "content_blocks",
     "archive", "article_paragraph_spacing", "article_text_align",
@@ -518,7 +519,7 @@ class ContentService:
                 warnings.append(f"Unresolved person: {name}. Review the People & portraits matching hints; no identity was guessed.")
         if not member_cv and (not isinstance(meta.get("title"), str) or not meta["title"].strip()):
             raise ContentError("A non-empty title is required.")
-        for key in ("draft", "current", "archive"):
+        for key in ("draft", "current", "archive", "applications_closed"):
             if key in meta and not isinstance(meta[key], bool):
                 raise ContentError(f"{key} must be true or false, not quoted text.")
         for key in ("date", "publishDate", "expiryDate"):
@@ -527,7 +528,7 @@ class ContentService:
                 self.date(value, key)
         if self.guided(relative) and not meta.get("date"):
             raise ContentError("Trip and course pages require a date.")
-        for key in ("author", "slug", "url"):
+        for key in ("author", "slug", "url", "applications_closed_message"):
             if key in meta and meta[key] is not None and not isinstance(meta[key], str):
                 raise ContentError(f"{key} must be text.")
         for key in ("participants", "categories", "aliases"):

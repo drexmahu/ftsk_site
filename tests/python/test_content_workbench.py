@@ -351,6 +351,7 @@ class SourceTests(ContentFixture):
             "title": "Full metadata", "date": "2026-08-14", "author": "First Name",
             "participants": ["First Name", "Guest"], "categories": ["Túra"],
             "article_image_width": 75, "draft": True, "current": False,
+            "applications_closed": True, "applications_closed_message": "A **próbatúrák** betelt.",
             "slug": "unique-slug", "url": "/custom-trip/", "aliases": ["/old-trip/"],
             "publishDate": "2026-10-01", "expiryDate": "2030-01-01",
             "thumbImg": {"image_path": "/images/hero/one.webp", "custom": "keep"},
@@ -372,6 +373,12 @@ class SourceTests(ContentFixture):
                 self.assertEqual(reopened["metadata"][field], value)
         self.assertEqual(reopened["metadata"]["custom"], {"nested": "preserve these quotes"})
         self.assertEqual(reopened["body"], self.document["body"])
+
+    def test_applications_closed_fields_are_validated(self):
+        for key, value in (("applications_closed", "true"), ("applications_closed", 1),
+                           ("applications_closed_message", ["Betelt"])):
+            with self.subTest(key=key, value=value), self.assertRaises(ContentError):
+                self.service.validate(self.document["path"], SOURCE, {key: value})
 
     def test_social_overrides_validation_and_removal_preserve_other_seo(self):
         for field in ("social_title", "social_description", "social_image"):

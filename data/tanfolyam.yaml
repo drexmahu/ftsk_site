@@ -3,5 +3,10 @@
 # to hide the CTA everywhere without touching content - the archive of all
 # courses stays available at /tanfolyamok/ regardless of this flag.
 active: true
+# Set full: true when the trial tours are full and applications are closed. The
+# nav button gets a "betelt" tag and the homepage banner switches
+# to its full_* texts (see content/_index.md) while still linking to the course
+# page. Remove it to reopen applications.
+full: true
 url: /tanfolyamok/tanfolyam-2027/
 nav_text: "Tanfolyam 2027"

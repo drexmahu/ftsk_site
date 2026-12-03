@@ -807,7 +807,13 @@ a <http://127.0.0.1:8879/#content> címen érhető el.
   ajánlásai nem kötelezőek: saját szöveg továbbra is megadható. A mentett
   oldalkategóriákhoz külön kereshető hozzáadó mező tartozik.
 - Képenként adj meg valódi alt leírást és szükség esetén képaláírást.
-  A **Story** eszköztár **Image / Gallery / Text & photo / PDF** gombjai
+  A **Story** eszköztár Word-szerű: ikonos gombok súgó-buborékkal (és
+  gyorsbillentyűvel), bekezdésstílus-választóval, **B / I / ~~S~~ / kód**
+  formázással (pl. Ctrl+B, Ctrl+I, Ctrl+Shift+X, Ctrl+K), listákkal, idézettel,
+  táblázattal és a **barlangi jegyzet** menüvel (`> [!NOTE]`, `[!TIP]`,
+  `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`; cím átírható: `> [!TIP] Jó tudni`,
+  összecsukható: `> [!NOTE]-`). A gombok a kijelölt szövegre hatnak, és újabb
+  kattintásra visszavonják a formázást. Az **Image / Gallery / Text & photo / PDF** gombjai
   közvetlenül a megfelelő beillesztőhöz vezetnek, a kurzorpozíció megőrzésével.
   A **FAQ** gomb a frontmatterben ad hozzá kérdés-válasz sort; ez külön
   FAQ szakaszként jelenik meg, nem a Markdown adott sorában.
@@ -1347,7 +1353,10 @@ archive: false
 
 - `article_paragraph_spacing`: 0–4 közötti szám, rem egységben (a weben
   általában 1 rem = 16 px). A bekezdések alatti tér; a sorközt nem módosítja.
-  Üres mező vagy `null` esetén a korábbi 1.5 rem marad.
+  Üres mező vagy `null` esetén a korábbi 1.5 rem marad. A szerkesztőben a
+  **Story** eszköztár bekezdésbeállításai (igazítás ikonok és a bekezdéstér
+  gomb, előnézettel) módosítják; csak túrabeszámolóknál jelennek meg, és a
+  teljes beszámolóra vonatkoznak, nem a kijelölésre.
 - `article_text_align`: `left` (balra), `right` (jobbra), `center` (középre)
   vagy `justify` (sorkizárt). Üres mező vagy `null` esetén balra igazított.
   A külön aláírás shortcode továbbra is jobbra igazított.

@@ -1,12 +1,24 @@
 {{ $show := true }}
+{{ $full := false }}
 {{ with .data_gated }}
   {{ $entry := index hugo.Data . }}
   {{ $show = $entry.active }}
+  {{ $full = $entry.full | default false }}
 {{ end }}
 {{ if $show }}
 <section class="cta-two ftsk-cta"{{ with .anchor_id }} id="{{ . }}"{{ end }}>
   <div class="container">
-    <div class="ftsk-cta-card">
+    <div class="ftsk-cta-card{{ if $full }} ftsk-cta-card--full{{ end }}">
+      {{ if $full }}
+      <span class="ftsk-cta-eyebrow ftsk-cta-eyebrow--full"><i class="ph ph-lock-simple" aria-hidden="true"></i> {{ .full_eyebrow | default "Betelt" }}</span>
+      <div class="section-header">
+        <h2>{{ .full_title | default .title }}<span>{{ .full_title_suffix | default .title_suffix }}</span></h2>
+        <p>{{ .full_description | default .description | markdownify }}</p>
+      </div>
+      {{ with .link }}
+      <a href="{{ partial `url.html` .url }}" class="btn btn-secondary btn-lg">{{ $.full_link_text | default .text }}</a>
+      {{ end }}
+      {{ else }}
       {{ with .eyebrow }}<span class="ftsk-cta-eyebrow">{{ . }}</span>{{ end }}
       <div class="section-header">
         <h2>{{ .title }}<span>{{ .title_suffix }}</span></h2>
@@ -14,6 +26,7 @@
       </div>
       {{ with .link }}
       <a href="{{ partial `url.html` .url }}" class="btn btn-primary btn-lg">{{ .text }}</a>
+      {{ end }}
       {{ end }}
       {{ with .note }}<p class="ftsk-cta-note">{{ . }}</p>{{ end }}
     </div>

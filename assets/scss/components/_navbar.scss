@@ -40,6 +40,10 @@
      &:focus {
         animation: none;
      }
+     // A full course is still a link, but must not pulse like an open CTA.
+     &.btn-links--full {
+        animation: none;
+     }
   }
   @include media-breakpoint-only-xl {
      .btn-links {

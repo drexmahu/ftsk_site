@@ -15,6 +15,12 @@ removePathAccents = true
     baseName = "searchindex"
     isPlainText = true
 
+# ~~strikethrough~~ and "> [!NOTE]" alerts (layouts/_default/_markup/
+# render-blockquote.html) are both rendered by Goldmark; pinned here so a
+# future Hugo default change cannot silently turn them back into plain text.
+[markup.goldmark.extensions]
+  strikethrough = true
+
 [module]
 
 # Defining any mount removes ALL default mounts for this module, so the standard

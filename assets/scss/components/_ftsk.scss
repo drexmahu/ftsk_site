@@ -298,6 +298,126 @@ button.ftsk-report-pdf {
   font-style: italic;
 }
 
+// Strikethrough ("~~text~~" -> <del>): dimmed, with a gold strike so struck
+// text stays readable instead of disappearing into the dark background.
+.ftsk-prose del,
+.ftsk-prose s {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba($color-primary, 0.85);
+  text-decoration-thickness: 0.12em;
+}
+
+// Cave notes: "> [!NOTE]", "> [!TIP]", "> [!IMPORTANT]", "> [!WARNING]" and
+// "> [!CAUTION]" (layouts/_default/_markup/render-blockquote.html) read like a
+// page torn from an expedition notebook: a headlamp glow in the corner, a
+// faint bat on the rock, friendly sentence-case titles. Each type only sets
+// --alert-rgb / --alert-color; every other tint follows from them.
+.ftsk-alert {
+  --alert-rgb: 20, 177, 184;
+  --alert-color: #3cc4c9;
+  position: relative;
+  max-width: 46rem;
+  margin: $base-margin * 2.25 auto;
+  border: 1px solid rgba(var(--alert-rgb), 0.22);
+  border-radius: 26px 16px 26px 16px;
+  background:
+    radial-gradient(130% 150% at 0% 0%, rgba(var(--alert-rgb), 0.2) 0%, rgba(var(--alert-rgb), 0.05) 45%, transparent 70%),
+    var(--bg-surface);
+  box-shadow: 0 16px 32px -12px var(--shadow-ambient);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  // Light from the headlamp skimming along the top edge of the rock.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    right: 35%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--alert-color), transparent);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  // A faint bat clinging to the lower corner.
+  &::after {
+    content: "";
+    position: absolute;
+    right: -1.25rem;
+    bottom: -1.25rem;
+    width: 7.5rem;
+    height: 7.5rem;
+    background: url("../images/motifs/bat-3.svg") no-repeat center / contain;
+    filter: brightness(4);
+    opacity: 0.07;
+    transform: rotate(-12deg);
+    pointer-events: none;
+  }
+  > * { position: relative; z-index: 1; }
+  &--note { --alert-rgb: 20, 177, 184; --alert-color: #3cc4c9; }
+  &--tip { --alert-rgb: 132, 184, 108; --alert-color: #9bc77f; }
+  &--important { --alert-rgb: 190, 160, 112; --alert-color: #d4b886; }
+  &--warning { --alert-rgb: 224, 161, 74; --alert-color: #ebb260; }
+  &--caution { --alert-rgb: 201, 100, 74; --alert-color: #e0866b; }
+}
+.ftsk-prose .ftsk-alert-title,
+.ftsk-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 1.15rem 1.6rem 0;
+  color: var(--text-heading);
+  font-family: $font-primary;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.35;
+  list-style: none;
+  &::-webkit-details-marker { display: none; }
+}
+.ftsk-alert-icon {
+  flex: none;
+  color: var(--alert-color);
+  font-size: 1.45rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(var(--alert-rgb), 0.65));
+}
+.ftsk-alert-body {
+  padding: 0.45rem 1.6rem 1.3rem 3.75rem;
+  color: var(--text-body);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  p, ul, ol { color: inherit; font-size: inherit; line-height: inherit; }
+  p, ul, ol { margin-bottom: 0.75rem; }
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+  a { color: var(--alert-color); }
+  strong { color: var(--text-heading); }
+  @include media-breakpoint-down-sm {
+    padding-left: 1.6rem;
+  }
+}
+// Collapsible notes ("> [!NOTE]-" / "> [!NOTE]+")
+details.ftsk-alert {
+  > .ftsk-alert-title {
+    cursor: pointer;
+    padding-bottom: 1.15rem;
+    &:hover .ftsk-alert-caret { color: var(--alert-color); }
+    &:focus-visible { outline: 2px solid var(--alert-color); outline-offset: -4px; border-radius: 22px; }
+  }
+  &[open] > .ftsk-alert-title { padding-bottom: 0; }
+  .ftsk-alert-caret {
+    margin-left: auto;
+    color: var(--text-muted);
+    transition: transform 0.25s ease, color 0.2s ease;
+  }
+  &[open] .ftsk-alert-caret { transform: rotate(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  details.ftsk-alert .ftsk-alert-caret { transition: none; }
+}
+
 .ftsk-article-faq {
   width: 100%;
   max-width: 900px;
@@ -509,8 +629,36 @@ button.ftsk-report-pdf {
 // (see layouts/shortcodes/gallery.html) - reuses .ftsk-gallery-grid/-item's grid
 // and hover-caption look, just with prose-appropriate spacing instead of the
 // standalone Galéria page's section padding.
-.ftsk-article-gallery {
+.ftsk-gallery-grid.ftsk-article-gallery {
   margin: $base-margin * 2.5 0;
+  // Flex instead of the shared auto-fill grid: a short gallery (1-2 photos, or a
+  // partly filled last row) stays centred in the article instead of hugging the
+  // left edge next to empty grid columns.
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  > .ftsk-gallery-item {
+    flex: 0 0 auto;
+    width: unquote("calc((100% - 40px) / 3)");
+    @include media-breakpoint-down-lg {
+      width: unquote("calc((100% - 20px) / 2)");
+    }
+    @include media-breakpoint-down-sm {
+      width: 100%;
+    }
+  }
+  // Quantity queries: a lone photo is shown larger, 2 or 4 photos form even rows.
+  > .ftsk-gallery-item:only-child {
+    width: unquote("min(100%, 560px)");
+  }
+  > .ftsk-gallery-item:first-child:nth-last-child(2),
+  > .ftsk-gallery-item:first-child:nth-last-child(2) ~ .ftsk-gallery-item,
+  > .ftsk-gallery-item:first-child:nth-last-child(4),
+  > .ftsk-gallery-item:first-child:nth-last-child(4) ~ .ftsk-gallery-item {
+    @include media-breakpoint-up-sm {
+      width: unquote("calc((100% - 20px) / 2)");
+    }
+  }
 }
 
 // {{< pdf >}} shortcode (see layouts/shortcodes/pdf.html) - an inline PDF
@@ -1528,6 +1676,142 @@ button.ftsk-turak-author {
   color: $color-primary;
   font-weight: 700;
   font-size: 0.85rem;
+}
+
+.ftsk-tanfolyam-badge--full {
+  background: rgba(240, 112, 95, 0.16);
+  color: #f58d7c;
+}
+
+// "Jelentkezés lezárult" notice above the milestone bar - see
+// layouts/partials/course-applications-closed.html. Deliberately plain: a flat
+// panel with an orange edge and one bat (the site's bat silhouette used as a
+// mask so it takes the orange tint).
+$course-full-orange: #f08a3c;
+.ftsk-course-full {
+  position: relative;
+  max-width: 900px;
+  margin: $base-margin * 2.5 auto;
+  padding: 2rem 2.5rem;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid $course-full-orange;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  overflow: hidden;
+  // One oversized bat sweeping in from the bottom-right corner at an angle; it
+  // covers most of the tile but stays faint, the text sits above it.
+  &::after {
+    content: "";
+    position: absolute;
+    right: -90px;
+    bottom: -385px;
+    width: 1000px;
+    height: 1000px;
+    background: $course-full-orange;
+    opacity: 0.11;
+    transform: rotate(-15deg);
+    -webkit-mask: url("../images/motifs/bat-1.svg") no-repeat center / contain;
+    mask: url("../images/motifs/bat-1.svg") no-repeat center / contain;
+    pointer-events: none;
+  }
+  @include media-breakpoint-down-sm {
+    padding: 1.5rem 1.25rem;
+    &::after { width: 620px; height: 620px; right: -60px; bottom: -235px; }
+  }
+}
+.ftsk-course-full-content {
+  position: relative;
+  z-index: 1;
+  max-width: 36rem;
+}
+.ftsk-course-full-eyebrow {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: $course-full-orange;
+  font-family: $font-secondary;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ftsk-course-full-text {
+  margin-bottom: 1.25rem;
+  color: var(--text-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  // Every sentence is its own paragraph and wraps evenly (no lonely last word).
+  text-wrap: pretty;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  strong { color: var(--text-heading); }
+}
+.ftsk-course-full .ftsk-course-full-text p {
+  margin: 0 0 0.3rem;
+  text-wrap: inherit;
+  &:last-child { margin-bottom: 0; }
+  // The first sentence leads.
+  &:first-child {
+    margin-bottom: 0.6rem;
+    color: var(--text-heading);
+    font-family: $font-primary;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    line-height: 1.3;
+    @include media-breakpoint-down-sm { font-size: 1.25rem; }
+  }
+  &:first-child:last-child { margin-bottom: 0; }
+}
+.ftsk-course-full .btn {
+  padding: 0.55rem 1.2rem;
+  border: 1px solid $course-full-orange;
+  background: transparent;
+  color: $course-full-orange;
+  i { margin-right: 6px; }
+  &:hover, &:focus { background: $course-full-orange; border-color: $course-full-orange; color: #1a0e05; }
+}
+
+// Featured course card / home CTA / nav button while the course is full.
+.ftsk-turak-featured-thumb { position: relative; }
+.ftsk-turak-featured-status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(10, 17, 22, 0.82);
+  border: 1px solid rgba(240, 112, 95, 0.55);
+  color: #f58d7c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+.ftsk-turak-featured-card--full .ftsk-turak-featured-thumb img { filter: saturate(0.7); }
+.ftsk-cta-card--full {
+  border-color: rgba(240, 180, 76, 0.3);
+  background: linear-gradient(135deg, rgba(240, 112, 95, 0.14), var(--bg-surface) 60%);
+}
+.ftsk-cta-eyebrow--full {
+  background: rgba(240, 112, 95, 0.16);
+  color: #f58d7c;
+  i { margin-right: 4px; }
+}
+.ftsk-nav-full {
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(240, 112, 95, 0.2);
+  color: #f58d7c;
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .ftsk-tanfolyam-milestones-wrap {

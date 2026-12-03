@@ -36,6 +36,7 @@ A szövegközi képek, szórólapok, listakártyák és közösségi előnézete
 
 ```yaml
 active: true                        # true = hirdetés + menügomb látszik, false = mindkettő eltűnik
+full: true                          # opcionális: betelt a próbatúrák létszáma - "betelt" címke a menügombon, a főoldali hirdetés a full_* szövegekre vált
 url: /tanfolyamok/tanfolyam-2027/   # ide mutat a menügomb
 nav_text: "Tanfolyam 2027"          # a menügomb felirata
 ```
@@ -43,6 +44,11 @@ nav_text: "Tanfolyam 2027"          # a menügomb felirata
 - A menügomb csak akkor jelenik meg, ha a
   [`data/nav.yaml`](../data/nav.yaml)-ban `enable_nav_btn: true` is be van
   állítva (ezt általában nem kell piszkálni).
+- A `full: true` nem rejti el a hirdetést, csak jelzi, hogy nincs több hely;
+  a hirdetés a `content/_index.md` `global/cta` blokkjának `full_eyebrow`,
+  `full_title`, `full_title_suffix`, `full_description` és `full_link_text`
+  mezőit használja (ha egy hiányzik, a megszokott szöveg marad). Újranyitáskor
+  töröld a `full` sort.
 - A főoldali hirdetés szövege **nem** itt van, hanem a
   [`content/_index.md`](../content/_index.md) `global/cta` blokkjában (lásd 3.
   pont). Az a blokk `data_gated: tanfolyam` sorral kötődik ehhez a fájlhoz -
@@ -56,6 +62,8 @@ nav_text: "Tanfolyam 2027"          # a menügomb felirata
 date: 2026-10-02T00:00:00Z          # a meghirdetés dátuma, ez alapján rendeződik a lista
 title: Alapfokú tanfolyam (2027)
 current: true                       # true = "Aktuális tanfolyam" kiemelés és jelvény
+applications_closed: false          # true = "Jelentkezés lezárult" tájékoztató, "Betelt" jelvény, "Kérdésed van?" a "Jelentkezem!" helyett
+applications_closed_message: ""     # opcionális Markdown szöveg a tájékoztatóba; üresen az alapértelmezett szöveg jelenik meg
 author_id: ""                      # a valódi szerző közös személyazonosítója
 participant_ids: []                 # csak ennek a tanfolyamnak a résztvevői
 faq: []                            # opcionális, lenyitható GYIK a cikk szövege után
@@ -159,6 +167,16 @@ draft: true                         # ellenőrzés után false
 
 A lezárás két lépésben is történhet, igény szerint:
 
+- **Betelt a próbatúrák létszáma** (még lehet kérdezni, de jelentkezni már nem):
+  a cikkben `applications_closed: true` (a szerkesztőben: **Course & FAQ** →
+  *Applications closed*), és `data/tanfolyam.yaml` → `full: true`. A cikk tetején
+  megjelenik a "Jelentkezés lezárult" tájékoztató (az üzenet első mondata
+  nagyobb betűvel), a jelvény "Betelt" lesz, a
+  "Jelentkezem!" szakasz "Kérdésed van?" címet
+  kap, a `/tanfolyamok/` kiemelt kártyáján pedig "Betelt" címke
+  látszik. A tanfolyam maga nem telt be, ezért a szövegek mindenhol a
+  próbatúrákról szólnak. A cikk szövegében a jelentkezésre vonatkozó sort
+  húzd át (`~~szöveg~~`).
 - **Jelentkezés vége** (a tanfolyam még fut, de már nem toborzunk):
   `data/tanfolyam.yaml` → `active: false`. Eltűnik a főoldali hirdetés és a
   menügomb, a cikk továbbra is "Aktuális tanfolyam".
