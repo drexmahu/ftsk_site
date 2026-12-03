@@ -676,11 +676,11 @@
                     <div class="tb-menu" data-tb-menu="alerts">
                       <button type="button" class="tb-button tb-menu-button" data-tip="Cave note · coloured call-out" aria-label="Insert a cave note" aria-haspopup="menu" aria-expanded="false" aria-pressed="false"><svg class="tb-icon" aria-hidden="true"><use href="#i-alert"/></svg><svg class="tb-caret" aria-hidden="true"><use href="#i-chevron"/></svg></button>
                       <div class="tb-menu-list" role="menu" aria-label="Cave notes" hidden>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="note" style="--tone:#3cc4c9"><svg class="tb-icon" aria-hidden="true"><use href="#i-note"/></svg><span>Note<small>Jegyzet</small></span></button>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="tip" style="--tone:#9bc77f"><svg class="tb-icon" aria-hidden="true"><use href="#i-tip"/></svg><span>Tip<small>Jó tudni</small></span></button>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="important" style="--tone:#d4b886"><svg class="tb-icon" aria-hidden="true"><use href="#i-important"/></svg><span>Important<small>Ne feledd</small></span></button>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="warning" style="--tone:#ebb260"><svg class="tb-icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Warning<small>Figyelj!</small></span></button>
-                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="caution" style="--tone:#e0866b"><svg class="tb-icon" aria-hidden="true"><use href="#i-caution"/></svg><span>Caution<small>Vigyázz!</small></span></button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="note" style="--tone:#3cc4c9"><svg class="tb-icon" aria-hidden="true"><use href="#i-note"/></svg><span>Note<small></small></span></button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="tip" style="--tone:#9bc77f"><svg class="tb-icon" aria-hidden="true"><use href="#i-tip"/></svg><span>Tip<small></small></span></button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="important" style="--tone:#d4b886"><svg class="tb-icon" aria-hidden="true"><use href="#i-important"/></svg><span>Important<small></small></span></button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="warning" style="--tone:#ebb260"><svg class="tb-icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Warning<small></small></span></button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-alert="caution" style="--tone:#e0866b"><svg class="tb-icon" aria-hidden="true"><use href="#i-caution"/></svg><span>Caution<small></small></span></button>
                       </div>
                     </div>
                   </div>
@@ -739,7 +739,7 @@
                 <h3>Card &amp; banner photos</h3><p class="hint">Featured image width scales only this page's centred banner, keeping its proportions. 10–100% of the article area; blank restores full width. Body photos, list thumbnails and social images are unaffected. The banner photo is also the default social-card photograph; choose another image in SEO &amp; sharing to override it.</p><div id="page-image-fields" class="form-grid"></div>
               </div>
               <div class="panel" data-editor-panel="course" role="tabpanel" hidden>
-                <p id="course-note" class="notice">Course state affects this article only. Use “Applications closed” below when the trial tours are full. The homepage banner and menu button are separately configured in data/tanfolyam.yaml (<code>full: true</code>).</p>
+                <p id="course-note" class="notice">Use “Applications closed” below when the trial tours are full: on the current course it also switches the menu button, the homepage banner and the course list card. Default wording lives in data/tanfolyam.yaml; the fields below override it for this course.</p>
                 <div id="course-fields"></div><div id="repeaters"></div>
               </div>
               <div class="panel" data-editor-panel="contacts" role="tabpanel" hidden>

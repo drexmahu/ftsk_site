@@ -314,8 +314,8 @@ button.ftsk-report-pdf {
 // faint bat on the rock, friendly sentence-case titles. Each type only sets
 // --alert-rgb / --alert-color; every other tint follows from them.
 .ftsk-alert {
-  --alert-rgb: 20, 177, 184;
-  --alert-color: #3cc4c9;
+  --alert-rgb: #{nth(map-get($alert-tones, "note"), 2)};
+  --alert-color: #{nth(map-get($alert-tones, "note"), 1)};
   position: relative;
   max-width: 46rem;
   margin: $base-margin * 2.25 auto;
@@ -354,11 +354,12 @@ button.ftsk-report-pdf {
     pointer-events: none;
   }
   > * { position: relative; z-index: 1; }
-  &--note { --alert-rgb: 20, 177, 184; --alert-color: #3cc4c9; }
-  &--tip { --alert-rgb: 132, 184, 108; --alert-color: #9bc77f; }
-  &--important { --alert-rgb: 190, 160, 112; --alert-color: #d4b886; }
-  &--warning { --alert-rgb: 224, 161, 74; --alert-color: #ebb260; }
-  &--caution { --alert-rgb: 201, 100, 74; --alert-color: #e0866b; }
+  @each $type, $tone in $alert-tones {
+    &--#{$type} {
+      --alert-color: #{nth($tone, 1)};
+      --alert-rgb: #{nth($tone, 2)};
+    }
+  }
 }
 .ftsk-prose .ftsk-alert-title,
 .ftsk-alert-title {
@@ -1679,15 +1680,15 @@ button.ftsk-turak-author {
 }
 
 .ftsk-tanfolyam-badge--full {
-  background: rgba(240, 112, 95, 0.16);
-  color: #f58d7c;
+  background: $color-closed-badge-bg;
+  color: $color-closed-badge;
 }
 
 // "Jelentkezés lezárult" notice above the milestone bar - see
 // layouts/partials/course-applications-closed.html. Deliberately plain: a flat
 // panel with an orange edge and one bat (the site's bat silhouette used as a
 // mask so it takes the orange tint).
-$course-full-orange: #f08a3c;
+$course-full-orange: $color-closed-accent;
 .ftsk-course-full {
   position: relative;
   max-width: 900px;
@@ -1784,8 +1785,8 @@ $course-full-orange: #f08a3c;
   padding: 5px 14px;
   border-radius: 999px;
   background: rgba(10, 17, 22, 0.82);
-  border: 1px solid rgba(240, 112, 95, 0.55);
-  color: #f58d7c;
+  border: 1px solid rgba($color-closed-badge, 0.55);
+  color: $color-closed-badge;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1798,16 +1799,16 @@ $course-full-orange: #f08a3c;
   background: linear-gradient(135deg, rgba(240, 112, 95, 0.14), var(--bg-surface) 60%);
 }
 .ftsk-cta-eyebrow--full {
-  background: rgba(240, 112, 95, 0.16);
-  color: #f58d7c;
+  background: $color-closed-badge-bg;
+  color: $color-closed-badge;
   i { margin-right: 4px; }
 }
 .ftsk-nav-full {
   margin-left: 4px;
   padding: 1px 8px;
   border-radius: 999px;
-  background: rgba(240, 112, 95, 0.2);
-  color: #f58d7c;
+  background: rgba($color-closed-badge-bg, 0.2);
+  color: $color-closed-badge;
   font-size: 0.7em;
   font-weight: 700;
   letter-spacing: 0.05em;

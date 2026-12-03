@@ -2,12 +2,16 @@
 date: 2026-10-02T00:00:00Z
 title: Alapfokú tanfolyam (2027)
 current: true
-# The open trial tours (próbatúrák) are full: shows the "Jelentkezés lezárult"
-# notice and a "Betelt" badge, and turns "Jelentkezem!"
-# into "Kérdésed van?". Remove it (or set it to false) to reopen applications.
-# The optional message below replaces the default notice text (Markdown).
+# Applications are closed because the open trial tours (próbatúrák) are full.
+# Shows the notice above the milestones, a badge and "Kérdésed van?" instead of
+# "Jelentkezem!". Set it to false (or remove it) to reopen applications.
+# Every text below is optional: when it is missing, the site-wide default from
+# data/tanfolyam.yaml (closed:) is used. Message: Markdown, each sentence
+# starts its own line.
 applications_closed: true
 applications_closed_message: Mindenkinek köszönjük szépen a nagy érdeklődést! A **próbatúráink összes helye betelt**, ezért új jelentkezést már nem tudunk fogadni.
+applications_closed_summary: A próbatúrákra betelt a létszám, a jelentkezés lezárult.
+applications_closed_contact_text: A próbatúrákra a jelentkezés lezárult, de kérdéseiddel továbbra is keresd bátran a szervezőket telefonon vagy e-mailben.
 thumbImg:
   image_path: /images/tanfolyamok/tanfolyam-2027/2026-ftsk_poszter_03_thumb.webp
 featuredImg:

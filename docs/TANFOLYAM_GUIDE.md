@@ -36,19 +36,43 @@ A szövegközi képek, szórólapok, listakártyák és közösségi előnézete
 
 ```yaml
 active: true                        # true = hirdetés + menügomb látszik, false = mindkettő eltűnik
-full: true                          # opcionális: betelt a próbatúrák létszáma - "betelt" címke a menügombon, a főoldali hirdetés a full_* szövegekre vált
 url: /tanfolyamok/tanfolyam-2027/   # ide mutat a menügomb
 nav_text: "Tanfolyam 2027"          # a menügomb felirata
+open:                               # a nyitott állapot szövegei MINDEN tanfolyamra (alapértékek)
+  badge: "Aktuális tanfolyam"       # jelvény a cikk fejlécében, a /tanfolyamok/ kiemelt kártyájának címe
+  summary: "..."                    # egy sor a kiemelt kártyán
+  details_button: "Részletek és jelentkezés"
+  contact_title: "Jelentkezem!"     # cím a kapcsolattartók fölött
+  contact_text: "..."               # szöveg a kapcsolattartók fölött
+closed:                             # a "jelentkezés lezárult" állapot szövegei MINDEN tanfolyamra (alapértékek)
+  label: "Jelentkezés lezárult"     # kis felirat az értesítő fölött
+  badge: "Betelt"                   # jelvény a cikk fejlécében, a listakártyán, a főoldali hirdetésen
+  nav_tag: "betelt"                 # címke a menügombon
+  message: "..."                    # Markdown; minden sor új bekezdés
+  split_sentences: true             # minden mondat új sorba kerül (false: csak a te sortöréseid számítanak)
+  summary: "..."                    # egy sor a /tanfolyamok/ kiemelt kártyáján
+  button: "Kérdésem van"            # az értesítő gombja (a kapcsolattartókhoz ugrik)
+  details_button: "Részletek"       # a kiemelt kártya gombja lezárt állapotban
+  contact_title: "Kérdésed van?"    # a "Jelentkezem!" helyett
+  contact_text: "..."               # szöveg a kapcsolattartók fölött
 ```
+
+Hogy a jelentkezés le van-e zárva, **nem itt** dől el: az aktuális
+(`current: true`) tanfolyam cikkének `applications_closed` mezője a
+kapcsoló. Ezt követi a menügomb címkéje, a főoldali hirdetés, a
+`/tanfolyamok/` kiemelt kártyája és a cikk is - nincs külön `full` sor.
 
 - A menügomb csak akkor jelenik meg, ha a
   [`data/nav.yaml`](../data/nav.yaml)-ban `enable_nav_btn: true` is be van
   állítva (ezt általában nem kell piszkálni).
-- A `full: true` nem rejti el a hirdetést, csak jelzi, hogy nincs több hely;
-  a hirdetés a `content/_index.md` `global/cta` blokkjának `full_eyebrow`,
-  `full_title`, `full_title_suffix`, `full_description` és `full_link_text`
-  mezőit használja (ha egy hiányzik, a megszokott szöveg marad). Újranyitáskor
-  töröld a `full` sort.
+- Lezárt állapotban a főoldali hirdetés nem tűnik el, csak a szövege vált: a
+  `content/_index.md` `global/cta` blokkjának `full_eyebrow`, `full_title`,
+  `full_title_suffix`, `full_description` és `full_link_text` mezőit használja
+  (ha egy hiányzik, a megszokott szöveg marad). Újranyitáskor elég a cikkben
+  az `applications_closed` mezőt `false`-ra állítani.
+- A `closed:` alapszövegeket egy tanfolyam cikke felülírhatja a saját
+  `applications_closed_*` mezőivel (lásd 2. pont), így a következő tanfolyamnál
+  nem kell a sablonhoz nyúlni.
 - A főoldali hirdetés szövege **nem** itt van, hanem a
   [`content/_index.md`](../content/_index.md) `global/cta` blokkjában (lásd 3.
   pont). Az a blokk `data_gated: tanfolyam` sorral kötődik ehhez a fájlhoz -
@@ -62,8 +86,9 @@ nav_text: "Tanfolyam 2027"          # a menügomb felirata
 date: 2026-10-02T00:00:00Z          # a meghirdetés dátuma, ez alapján rendeződik a lista
 title: Alapfokú tanfolyam (2027)
 current: true                       # true = "Aktuális tanfolyam" kiemelés és jelvény
-applications_closed: false          # true = "Jelentkezés lezárult" tájékoztató, "Betelt" jelvény, "Kérdésed van?" a "Jelentkezem!" helyett
-applications_closed_message: ""     # opcionális Markdown szöveg a tájékoztatóba; üresen az alapértelmezett szöveg jelenik meg
+applications_closed: false          # true = lezárt jelentkezés: tájékoztató, jelvény, "Kérdésed van?" a "Jelentkezem!" helyett
+# Opcionális szövegek, ha hiányoznak, a data/tanfolyam.yaml `closed:` alapértékei jelennek meg:
+# applications_closed_label, _message (Markdown), _badge, _summary, _button, _contact_title, _contact_text
 author_id: ""                      # a valódi szerző közös személyazonosítója
 participant_ids: []                 # csak ennek a tanfolyamnak a résztvevői
 faq: []                            # opcionális, lenyitható GYIK a cikk szövege után
@@ -167,16 +192,16 @@ draft: true                         # ellenőrzés után false
 
 A lezárás két lépésben is történhet, igény szerint:
 
-- **Betelt a próbatúrák létszáma** (még lehet kérdezni, de jelentkezni már nem):
+- **Lezárult a jelentkezés** (pl. betelt a próbatúrák létszáma; még lehet kérdezni, de jelentkezni már nem):
   a cikkben `applications_closed: true` (a szerkesztőben: **Course & FAQ** →
-  *Applications closed*), és `data/tanfolyam.yaml` → `full: true`. A cikk tetején
-  megjelenik a "Jelentkezés lezárult" tájékoztató (az üzenet első mondata
-  nagyobb betűvel), a jelvény "Betelt" lesz, a
-  "Jelentkezem!" szakasz "Kérdésed van?" címet
-  kap, a `/tanfolyamok/` kiemelt kártyáján pedig "Betelt" címke
-  látszik. A tanfolyam maga nem telt be, ezért a szövegek mindenhol a
-  próbatúrákról szólnak. A cikk szövegében a jelentkezésre vonatkozó sort
-  húzd át (`~~szöveg~~`).
+  *Applications closed*, ugyanott a szövegek is átírhatók) - ez az egyetlen
+  kapcsoló, és csak az aktuális (`current: true`) tanfolyamra hat. A cikk
+  tetején megjelenik a tájékoztató, a fejlécben jelvény
+  látszik, a "Jelentkezem!" szakasz "Kérdésed van?" címet kap, a `/tanfolyamok/`
+  kiemelt kártyáján pedig jelvény és egysoros megjegyzés. Minden szöveg a
+  `data/tanfolyam.yaml` `closed:` blokkjából jön, a cikk saját
+  `applications_closed_*` mezői felülírják. A cikk szövegében a jelentkezésre
+  vonatkozó sort húzd át (`~~szöveg~~`).
 - **Jelentkezés vége** (a tanfolyam még fut, de már nem toborzunk):
   `data/tanfolyam.yaml` → `active: false`. Eltűnik a főoldali hirdetés és a
   menügomb, a cikk továbbra is "Aktuális tanfolyam".

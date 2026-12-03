@@ -23,7 +23,8 @@ content_blocks:
       description: >-
          Jelentkezés 2026. október 22-től, próbatúrák 2026. december 1-től.
          A tanfolyam 2027. február 10-én indul, díja 70 000 Ft.
-      # Shown instead of the texts above while data/tanfolyam.yaml has full: true.
+      # Shown instead of the texts above while the current course has
+      # applications_closed: true (Course & FAQ tab of the course page).
       full_eyebrow: Betelt
       full_title: "A 2027-es tanfolyam összes próbatúrája "
       full_title_suffix: "betelt!"

@@ -50,6 +50,23 @@ $color-cyan: var(--text-muted);
 $base-padding: 1rem;
 $base-margin: 1rem;
 
+// Cave notes (Markdown alerts, see components/_ftsk.scss): one tone per alert
+// type as (colour, "r, g, b" for the translucent tints). Changing a value here
+// recolours the note's border, glow, icon and title.
+$alert-tones: (
+  "note": (#3cc4c9, "60, 196, 201"),
+  "tip": (#9bc77f, "155, 199, 127"),
+  "important": (#d4b886, "212, 184, 134"),
+  "warning": (#ebb260, "235, 178, 96"),
+  "caution": (#e0866b, "224, 134, 107")
+);
+// "Applications closed" state: the notice on the course page, and the red-ish
+// badge/ribbon/tag that mark a closed course on the course page, the course
+// list, the homepage banner and the menu button.
+$color-closed-accent: #f08a3c;
+$color-closed-badge: #f58d7c;
+$color-closed-badge-bg: rgba(240, 112, 95, 0.16);
+
 // Transition Variables
 $base-transition: all 0.5s ease-in-out;
 

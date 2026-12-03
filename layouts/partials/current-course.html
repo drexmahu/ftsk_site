@@ -1,0 +1,13 @@
+{{/*
+  The page that is currently open for applications: the newest published course
+  with `current: true`, or false when there is none. Same rule as the featured
+  card on /tanfolyamok/. Use with partialCached - it only depends on the site:
+
+    {{ $course := partialCached "current-course.html" "current" }}
+*/}}
+{{- $result := false -}}
+{{- $courses := where (where site.RegularPages "Section" "tanfolyamok") "Params.current" true -}}
+{{- with $courses.ByDate.Reverse -}}
+  {{- $result = index . 0 -}}
+{{- end -}}
+{{- return $result -}}

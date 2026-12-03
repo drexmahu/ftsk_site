@@ -320,8 +320,14 @@
     ],
     "course-fields": [
       ["current", "Current course — hides previous-course related cards", "boolean"],
-      ["applications_closed", "Applications closed — the trial tours are full (shows a “Jelentkezés lezárult” notice and a Betelt badge)", "boolean"],
-      ["applications_closed_message", "Announcement text when applications are closed (Markdown, optional — blank uses the default)", "textarea"]
+      ["applications_closed", "Applications closed — shows the closed notice, badge and contact heading below", "boolean"],
+      ["applications_closed_label", "Closed notice — small line above the message", "text", "Blank uses the site default (data/tanfolyam.yaml)"],
+      ["applications_closed_message", "Closed notice — message (Markdown; every sentence starts its own line)", "textarea", "Blank uses the site default"],
+      ["applications_closed_button", "Closed notice — button text (jumps to the contact cards)", "text", "Blank uses the site default"],
+      ["applications_closed_badge", "Badge in the page header and on the course card", "text", "Blank uses the site default"],
+      ["applications_closed_summary", "One-line note on the featured course card (/tanfolyamok/)", "text", "Blank uses the site default"],
+      ["applications_closed_contact_title", "Contact heading shown instead of “Jelentkezem!”", "text", "Blank uses the site default"],
+      ["applications_closed_contact_text", "Contact text under that heading", "textarea", "Blank uses the site default"]
     ],
     "report-fields": [
       ["archive", "Archive / legacy report (Archív)", "boolean"]
@@ -876,12 +882,21 @@
       const option = document.createElement("option"); option.value = folder; return option;
     }));
     renderMemberNames();
+    renderAlertTitles();
     refreshPeoplePickers();
     $("#new-page-template").replaceChildren(...studio.catalog.templates.map(template => {
       const option = node("option", template.name); option.value = template.id; return option;
     }));
     renderCategoryNavigation();
     renderLibrary();
+  }
+
+  function renderAlertTitles() {
+    const titles = studio.catalog.alert_titles || {};
+    document.querySelectorAll('#markdown-toolbar [data-alert]').forEach(item => {
+      const hint = item.querySelector("small");
+      if (hint) hint.textContent = titles[item.dataset.alert] || "";
+    });
   }
 
   function renderMemberNames() {

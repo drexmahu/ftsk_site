@@ -4,13 +4,14 @@
   an optional custom title follows the marker ("> [!TIP] Jó tudni") and a
   trailing + or - makes the callout collapsible ("> [!NOTE]-" starts folded).
   Plain "> ..." quotes keep the shared quotation card (see _ftsk.scss).
+  Titles and icons per type come from data/alerts.yaml.
 */}}
 {{- if eq .Type "alert" -}}
 {{- $type := .AlertType -}}
-{{- $labels := dict "note" "Jegyzet" "tip" "Jó tudni" "important" "Ne feledd" "warning" "Figyelj!" "caution" "Vigyázz!" -}}
-{{- $icons := dict "note" "note-pencil" "tip" "flashlight" "important" "push-pin" "warning" "eye" "caution" "warning" -}}
-{{- $title := or .AlertTitle (index $labels $type) -}}
-{{- $icon := printf `<i class="ph ph-%s ftsk-alert-icon" aria-hidden="true"></i>` (index $icons $type) -}}
+{{- $config := (index hugo.Data "alerts" | default dict) -}}
+{{- $entry := index $config $type | default dict -}}
+{{- $title := or .AlertTitle $entry.title (title $type) -}}
+{{- $icon := printf `<i class="ph ph-%s ftsk-alert-icon" aria-hidden="true"></i>` ($entry.icon | default "info") -}}
 {{- if .AlertSign -}}
 <details class="ftsk-alert ftsk-alert--{{ $type }}" role="note"{{ if eq .AlertSign "+" }} open{{ end }}>
   <summary class="ftsk-alert-title">{{ $icon | safeHTML }}<span>{{ $title }}</span><i class="ph ph-caret-down ftsk-alert-caret" aria-hidden="true"></i></summary>

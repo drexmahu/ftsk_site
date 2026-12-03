@@ -25,7 +25,9 @@ FIELDS = {
     "title", "type", "person", "document_label", "subtitle", "document_author", "date", "publishDate", "expiryDate", "draft", "author", "participants",
     "author_id", "participant_ids",
     "categories", "article_image_width", "thumbImg", "featuredImg", "seo", "current",
-    "applications_closed", "applications_closed_message",
+    "applications_closed", "applications_closed_message", "applications_closed_label", "applications_closed_badge",
+    "applications_closed_summary", "applications_closed_button", "applications_closed_contact_title",
+    "applications_closed_contact_text",
     "milestones", "contacts", "flyer_images", "faq", "slug", "url", "aliases",
     "content_blocks",
     "archive", "article_paragraph_spacing", "article_text_align",
@@ -348,6 +350,17 @@ class ContentService:
                            "image": image, "archive": meta.get("archive", Path(relative).stem.startswith("legacy-"))})
         return result
 
+    def alert_titles(self) -> dict:
+        file = self.root / "data" / "alerts.yaml"
+        try:
+            data = yaml.safe_load(file.read_text(encoding="utf-8")) if file.exists() else {}
+        except (OSError, yaml.YAMLError):
+            return {}
+        if not isinstance(data, dict):
+            return {}
+        return {str(kind).lower(): entry["title"] for kind, entry in data.items()
+                if isinstance(entry, dict) and isinstance(entry.get("title"), str)}
+
     def catalog(self) -> dict:
         tags_file = self.root / "data" / "blog-tags.yaml"
         tags = yaml.safe_load(tags_file.read_text(encoding="utf-8")) if tags_file.exists() else []
@@ -363,7 +376,7 @@ class ContentService:
                     self.guard(base, folder.relative_to(base).as_posix())
                     folders.add(folder.relative_to(base).as_posix())
         return {"workspace": str(self.root), "pages": self.pages(), "categories": tags, "members": members, "people": people,
-                "role_catalog": member_catalog["role_catalog"],
+                "role_catalog": member_catalog["role_catalog"], "alert_titles": self.alert_titles(),
                 "folders": sorted(folders), "templates": [
                     {"id": "trip", "name": "Trip / research / expedition", "section": "turak"},
                     {"id": "pdf", "name": "Archived PDF report", "section": "turak"},
@@ -528,7 +541,9 @@ class ContentService:
                 self.date(value, key)
         if self.guided(relative) and not meta.get("date"):
             raise ContentError("Trip and course pages require a date.")
-        for key in ("author", "slug", "url", "applications_closed_message"):
+        for key in ("author", "slug", "url", "applications_closed_message", "applications_closed_label",
+                    "applications_closed_badge", "applications_closed_summary", "applications_closed_button",
+                    "applications_closed_contact_title", "applications_closed_contact_text"):
             if key in meta and meta[key] is not None and not isinstance(meta[key], str):
                 raise ContentError(f"{key} must be text.")
         for key in ("participants", "categories", "aliases"):
@@ -595,6 +610,11 @@ class ContentService:
             for page in self.pages():
                 if page["path"] != relative and page["section"] == "tanfolyamok" and page["current"] and not page["draft"]:
                     warnings.append(f'Another published course is current: {page["path"]}. Only one should be current.')
+        if meta.get("applications_closed") and relative.startswith("tanfolyamok/"):
+            if not meta.get("current"):
+                warnings.append("Applications closed has no effect here: only the current course (Current course: on) shows the closed state.")
+            if not meta.get("contacts"):
+                warnings.append("Applications closed: the notice's button jumps to the contact cards, but this course has none, so the button is hidden.")
         if not meta.get("draft", False):
             warnings.append("This page is not a draft. Saving changes affects the next production build.")
         return {"path": relative, "source": source, "frontmatter": frontmatter, "body": body, "newline": newline,
